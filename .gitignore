@@ -10,6 +10,7 @@
 # Production
 /build
 /dist
+/api/dist
 
 # Environment files
 .env
