@@ -1,5 +1,6 @@
 # Dependencies
 /node_modules
+/api/node_modules
 /.pnp
 .pnp.js
 
@@ -8,7 +9,7 @@
 
 # Production
 /build
-!/dist/videos/background-new.mov
+/dist
 
 # Environment files
 .env
