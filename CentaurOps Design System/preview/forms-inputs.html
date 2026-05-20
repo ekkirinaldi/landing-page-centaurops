@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+body { margin: 0; padding: 16px; background: var(--co-bg-base); font-family: var(--font-body); }
+.section { font-family: var(--font-mono); font-size: 9px; color: var(--co-text-muted); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 10px; }
+.field-group { margin-bottom: 14px; }
+.field-label { font-family: var(--font-mono); font-size: 9px; color: var(--co-text-secondary); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 4px; display: block; }
+.input { width: 100%; background: var(--co-bg-elevated); border: 1px solid var(--co-border-default); border-radius: 2px; padding: 8px 12px; font-family: var(--font-mono); font-size: 12px; color: var(--co-text-primary); outline: none; box-sizing: border-box; }
+.input::placeholder { color: var(--co-text-muted); }
+.input-active { border-color: var(--co-cyan-400); box-shadow: 0 0 0 2px rgba(0,212,255,0.2); }
+.input-error { border-color: var(--co-red); box-shadow: 0 0 0 2px rgba(255,69,0,0.15); }
+.input-success { border-color: var(--co-green); }
+.row { display: flex; gap: 12px; }
+.select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2300D4FF' stroke-width='1.5' fill='none'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; padding-right: 28px; }
+.helper { font-family: var(--font-mono); font-size: 9px; margin-top: 3px; }
+.toggle-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.toggle { width: 36px; height: 18px; border-radius: 9px; border: 1px solid rgba(0,212,255,0.4); background: transparent; position: relative; cursor: pointer; }
+.toggle-on { background: rgba(0,212,255,0.2); border-color: var(--co-cyan-400); box-shadow: 0 0 6px rgba(0,212,255,0.3); }
+.toggle-knob { width: 12px; height: 12px; border-radius: 50%; background: var(--co-text-muted); position: absolute; top: 2px; left: 2px; transition: all 150ms; }
+.toggle-on .toggle-knob { background: var(--co-cyan-400); left: 20px; }
+.toggle-label { font-family: var(--font-mono); font-size: 10px; color: var(--co-text-secondary); letter-spacing: 0.08em; }
+</style>
+</head><body>
+<div class="section">Form Inputs</div>
+<div class="row">
+  <div class="field-group" style="flex:1">
+    <label class="field-label">Agent Name</label>
+    <input class="input" value="CentaurOps-Alpha-01" readonly>
+  </div>
+  <div class="field-group" style="flex:1">
+    <label class="field-label">Deployment Zone</label>
+    <input class="input input-active" value="Sector-7" readonly>
+    <div class="helper" style="color:var(--co-cyan-400)">▸ Active selection</div>
+  </div>
+</div>
+<div class="row">
+  <div class="field-group" style="flex:1">
+    <label class="field-label">Protocol</label>
+    <select class="input select"><option>MQTT // Secure</option><option>WebSocket</option><option>REST API</option></select>
+  </div>
+  <div class="field-group" style="flex:1">
+    <label class="field-label">Access Code</label>
+    <input class="input input-error" value="INVALID_TOKEN" readonly>
+    <div class="helper" style="color:var(--co-red)">⚠ Authentication failed</div>
+  </div>
+</div>
+<div class="section" style="margin-top:4px">Toggles</div>
+<div class="toggle-row">
+  <div class="toggle"><div class="toggle-knob"></div></div>
+  <div class="toggle-label">IoT Sensor Feed — Disabled</div>
+</div>
+<div class="toggle-row">
+  <div class="toggle toggle-on"><div class="toggle-knob"></div></div>
+  <div class="toggle-label" style="color:var(--co-cyan-400)">Multi-Agent Scheduling — Enabled</div>
+</div>
+</body></html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+body { margin: 0; padding: 16px; background: var(--co-bg-base); font-family: var(--font-mono); }
+.section { font-size: 9px; color: var(--co-text-muted); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 10px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 2px; font-size: 10px; letter-spacing: 0.12em; font-weight: 600; text-transform: uppercase; border: 1px solid; }
+.dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+/* Status pips */
+.pip { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; letter-spacing: 0.1em; }
+/* Progress */
+.progress-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.progress-label { font-size: 9px; color: var(--co-text-muted); width: 60px; }
+.progress-track { flex: 1; height: 4px; background: rgba(0,212,255,0.1); border-radius: 1px; }
+.progress-fill { height: 100%; border-radius: 1px; }
+.progress-val { font-size: 9px; color: var(--co-text-secondary); width: 30px; text-align: right; }
+</style>
+</head><body>
+<div class="section">Status Badges</div>
+<div class="row">
+  <div class="badge" style="background:rgba(0,255,136,0.08);border-color:rgba(0,255,136,0.4);color:#00FF88"><div class="dot" style="background:#00FF88;box-shadow:0 0 4px #00FF88"></div>Active</div>
+  <div class="badge" style="background:rgba(255,140,0,0.08);border-color:rgba(255,140,0,0.4);color:#FF8C00"><div class="dot" style="background:#FF8C00"></div>Standby</div>
+  <div class="badge" style="background:rgba(255,69,0,0.1);border-color:rgba(255,69,0,0.5);color:#FF4500"><div class="dot" style="background:#FF4500;box-shadow:0 0 4px #FF4500"></div>Threat</div>
+  <div class="badge" style="background:rgba(0,212,255,0.08);border-color:rgba(0,212,255,0.35);color:#00D4FF"><div class="dot" style="background:#00D4FF"></div>Online</div>
+  <div class="badge" style="background:rgba(74,96,128,0.15);border-color:rgba(74,96,128,0.4);color:#4A6080"><div class="dot" style="background:#4A6080"></div>Offline</div>
+  <div class="badge" style="background:rgba(155,48,255,0.08);border-color:rgba(155,48,255,0.4);color:#9B30FF">Classified</div>
+</div>
+<div class="section">Tag Chips</div>
+<div class="row">
+  <div class="badge" style="background:rgba(0,212,255,0.06);border-color:rgba(0,212,255,0.2);color:var(--co-text-secondary)">IoT</div>
+  <div class="badge" style="background:rgba(0,212,255,0.06);border-color:rgba(0,212,255,0.2);color:var(--co-text-secondary)">MQTT</div>
+  <div class="badge" style="background:rgba(0,212,255,0.06);border-color:rgba(0,212,255,0.2);color:var(--co-text-secondary)">WebSocket</div>
+  <div class="badge" style="background:rgba(0,212,255,0.06);border-color:rgba(0,212,255,0.2);color:var(--co-text-secondary)">REST API</div>
+  <div class="badge" style="background:rgba(0,212,255,0.06);border-color:rgba(0,212,255,0.2);color:var(--co-text-secondary)">Multi-Agent</div>
+</div>
+<div class="section">Progress Bars</div>
+<div class="progress-row"><div class="progress-label">Drone-01</div><div class="progress-track"><div class="progress-fill" style="width:66%;background:#00FF88"></div></div><div class="progress-val" style="color:#00FF88">66%</div></div>
+<div class="progress-row"><div class="progress-label">Drone-02</div><div class="progress-track"><div class="progress-fill" style="width:40%;background:#FF8C00"></div></div><div class="progress-val" style="color:#FF8C00">40%</div></div>
+<div class="progress-row"><div class="progress-label">Drone-03</div><div class="progress-track"><div class="progress-fill" style="width:31%;background:#00D4FF"></div></div><div class="progress-val" style="color:#00D4FF">31%</div></div>
+<div class="progress-row"><div class="progress-label">Sync</div><div class="progress-track"><div class="progress-fill" style="width:100%;background:#00D4FF;box-shadow:0 0 6px rgba(0,212,255,0.5)"></div></div><div class="progress-val" style="color:#00D4FF">100%</div></div>
+</body></html>

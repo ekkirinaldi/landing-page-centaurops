@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CentaurOps — AI Agents & Automations Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: #050D1A; color: #E0F4FF; font-family: 'Rajdhani', sans-serif; overflow-x: hidden; }
+  button { border: none; background: none; font-family: inherit; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" src="Header.jsx"></script>
+<script type="text/babel" src="Hero.jsx"></script>
+<script type="text/babel" src="Features.jsx"></script>
+<script type="text/babel" src="Footer.jsx"></script>
+
+<script type="text/babel">
+const { useState, useEffect } = React;
+
+const UseCases = () => {
+  const [open, setOpen] = useState(null);
+  const cases = [
+    {
+      sector: 'Public Sector',
+      items: [
+        { title: 'Emergency Response Coordination', desc: 'Streamline emergency response with AI-powered coordination. CentaurOps automatically routes emergency calls, dispatches resources, and provides real-time updates to all stakeholders.' },
+        { title: 'Smart City Management', desc: 'Real-time monitoring of city infrastructure, traffic, and public services. Integrates data from IoT sensors, CCTV, and citizen reports for actionable urban insights.' },
+        { title: 'Centralized Knowledge Management', desc: 'Break down information silos across departments. Unified knowledge base with automated synchronization and secure access control.' },
+      ]
+    },
+    {
+      sector: 'Marine',
+      items: [
+        { title: 'Maritime Safety & Navigation', desc: 'AI-powered vessel tracking, collision avoidance, and emergency response coordination for safe maritime operations.' },
+      ]
+    },
+  ];
+
+  const s = {
+    section: { background: '#020810', padding: '80px 32px', borderTop: '1px solid rgba(0,212,255,0.08)' },
+    inner: { maxWidth: 900, margin: '0 auto' },
+    eyebrow: { fontFamily: "'Share Tech Mono'", fontSize: 10, letterSpacing: '0.28em', color: '#00D4FF', textTransform: 'uppercase', marginBottom: 12, textAlign: 'center' },
+    heading: { fontFamily: "'Orbitron'", fontSize: 'clamp(22px,3vw,36px)', fontWeight: 800, color: '#E0F4FF', textTransform: 'uppercase', letterSpacing: '0.06em', textAlign: 'center', marginBottom: 48 },
+    sectorLabel: { fontFamily: "'Share Tech Mono'", fontSize: 10, color: '#3A5470', letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: 8, marginTop: 28 },
+    item: (isOpen) => ({
+      border: `1px solid ${isOpen ? 'rgba(0,212,255,0.4)' : 'rgba(0,212,255,0.12)'}`,
+      borderRadius: 2, marginBottom: 8, overflow: 'hidden',
+      background: isOpen ? 'rgba(0,212,255,0.04)' : '#0A1628',
+      transition: 'all 200ms',
+    }),
+    itemHeader: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 18px', cursor: 'pointer' },
+    itemTitle: { fontFamily: "'Rajdhani'", fontSize: 15, fontWeight: 700, color: '#E0F4FF', letterSpacing: '0.04em', textTransform: 'uppercase' },
+    plus: (isOpen) => ({ color: '#00D4FF', fontSize: 18, fontWeight: 300, transform: isOpen ? 'rotate(45deg)' : 'none', transition: 'transform 200ms', lineHeight: 1 }),
+    itemBody: { padding: '0 18px 16px', fontFamily: "'Rajdhani'", fontSize: 14, color: '#7ABBD0', lineHeight: 1.6 },
+  };
+
+  return (
+    <section style={s.section} id="usecases">
+      <div style={s.inner}>
+        <div style={s.eyebrow}>// Use Cases</div>
+        <h2 style={s.heading}>Transforms Operations<br />Across Industries</h2>
+        {cases.map((sector, si) => (
+          <div key={si}>
+            <div style={s.sectorLabel}>— {sector.sector}</div>
+            {sector.items.map((item, ii) => {
+              const key = `${si}-${ii}`;
+              const isOpen = open === key;
+              return (
+                <div key={key} style={s.item(isOpen)}>
+                  <div style={s.itemHeader} onClick={() => setOpen(isOpen ? null : key)}>
+                    <div style={s.itemTitle}>{item.title}</div>
+                    <div style={s.plus(isOpen)}>+</div>
+                  </div>
+                  {isOpen && <div style={s.itemBody}>{item.desc}</div>}
+                </div>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+};
+
+const App = () => {
+  const [page, setPage] = useState('platform');
+
+  const handleNavigate = (target) => {
+    if (target === 'onebattle') {
+      window.open('../onebattle/index.html', '_blank');
+    } else {
+      setPage(target);
+      window.scrollTo({ top: 0 });
+    }
+  };
+
+  return (
+    <div>
+      <WebHeader activePage={page} onNavigate={handleNavigate} />
+      <div style={{ paddingTop: 82 }}>
+        <WebHero onCTA={handleNavigate} />
+        <WebFeatures />
+        <WebProducts onViewProduct={handleNavigate} />
+        <UseCases />
+        <WebFooter />
+      </div>
+    </div>
+  );
+};
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App />);
+</script>
+</body>
+</html>

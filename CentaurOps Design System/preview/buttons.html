@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&family=Rajdhani:wght@600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+body { margin: 0; padding: 16px; background: var(--co-bg-base); font-family: var(--font-body); }
+.section { font-size: 9px; color: var(--co-text-muted); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 10px; font-family: var(--font-mono); }
+.row { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; }
+/* Base button */
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 18px; font-family: var(--font-body); font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; border-radius: 2px; border: 1px solid; cursor: pointer; transition: all 150ms linear; }
+/* Primary */
+.btn-primary { background: var(--co-cyan-400); color: #020810; border-color: var(--co-cyan-400); box-shadow: 0 0 14px rgba(0,212,255,0.4); }
+.btn-primary-hover { background: var(--co-cyan-300); color: #020810; border-color: var(--co-cyan-300); box-shadow: 0 0 20px rgba(0,212,255,0.6); }
+/* Outline */
+.btn-outline { background: transparent; color: var(--co-cyan-400); border-color: rgba(0,212,255,0.5); }
+.btn-outline-hover { background: rgba(0,212,255,0.08); color: var(--co-cyan-300); border-color: rgba(0,212,255,0.8); box-shadow: 0 0 10px rgba(0,212,255,0.2); }
+/* Ghost */
+.btn-ghost { background: transparent; color: var(--co-text-secondary); border-color: rgba(0,212,255,0.15); }
+.btn-ghost-hover { background: rgba(0,212,255,0.06); color: var(--co-text-primary); border-color: rgba(0,212,255,0.3); }
+/* Danger */
+.btn-danger { background: transparent; color: var(--co-red); border-color: rgba(255,69,0,0.5); }
+.btn-danger-hover { background: rgba(255,69,0,0.1); border-color: rgba(255,69,0,0.8); box-shadow: 0 0 10px rgba(255,69,0,0.3); }
+/* Disabled */
+.btn-disabled { background: transparent; color: var(--co-text-muted); border-color: rgba(255,255,255,0.08); cursor: not-allowed; opacity: 0.5; }
+/* Size variants */
+.btn-sm { padding: 4px 12px; font-size: 11px; }
+.btn-lg { padding: 12px 28px; font-size: 15px; }
+.state-label { font-family: var(--font-mono); font-size: 8px; color: var(--co-text-muted); letter-spacing: 0.1em; }
+</style>
+</head><body>
+<div class="section">Primary</div>
+<div class="row">
+  <div><div class="btn btn-primary">Initialize C2</div><div class="state-label" style="margin-top:4px">default</div></div>
+  <div><div class="btn btn-primary-hover">Initialize C2</div><div class="state-label" style="margin-top:4px">hover</div></div>
+  <div><div class="btn btn-disabled">Initialize C2</div><div class="state-label" style="margin-top:4px">disabled</div></div>
+</div>
+<div class="section">Outline / Ghost</div>
+<div class="row">
+  <div><div class="btn btn-outline">View Agent Trace</div><div class="state-label" style="margin-top:4px">outline</div></div>
+  <div><div class="btn btn-outline-hover">View Agent Trace</div><div class="state-label" style="margin-top:4px">outline hover</div></div>
+  <div><div class="btn btn-ghost">Contact Us</div><div class="state-label" style="margin-top:4px">ghost</div></div>
+  <div><div class="btn btn-ghost-hover">Contact Us</div><div class="state-label" style="margin-top:4px">ghost hover</div></div>
+</div>
+<div class="section">Danger / Sizes</div>
+<div class="row">
+  <div><div class="btn btn-danger">Abort Mission</div><div class="state-label" style="margin-top:4px">danger</div></div>
+  <div><div class="btn btn-danger-hover">Abort Mission</div><div class="state-label" style="margin-top:4px">danger hover</div></div>
+  <div><div class="btn btn-primary btn-sm">SM</div><div class="state-label" style="margin-top:4px">small</div></div>
+  <div><div class="btn btn-outline btn-lg">Deploy Agents</div><div class="state-label" style="margin-top:4px">large</div></div>
+</div>
+</body></html>

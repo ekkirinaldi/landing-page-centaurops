@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Saira:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body {
+    margin: 0;
+    padding: 32px 28px 40px;
+    background:
+      radial-gradient(ellipse at top, #0A1628 0%, var(--co-bg-base) 60%),
+      var(--co-bg-base);
+    min-height: 100vh;
+  }
+  .header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--co-border-subtle);
+    padding-bottom: 14px;
+    margin-bottom: 28px;
+  }
+  .title {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--co-text-primary);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .meta {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--co-text-muted);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .specimen {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 28px;
+    padding: 22px 0;
+    border-bottom: 1px dashed rgba(0,212,255,0.08);
+  }
+  .specimen:last-child { border-bottom: none; }
+  .label-col {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--co-text-muted);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    line-height: 1.6;
+    padding-top: 6px;
+  }
+  .label-col .role { color: var(--co-cyan-400); display: block; margin-bottom: 4px; }
+  .label-col .spec { color: var(--co-text-muted); }
+  .sample { color: var(--co-text-primary); }
+
+  /* Display — Chakra Petch */
+  .display-hero {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 56px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.0;
+    text-transform: uppercase;
+  }
+  .display-h2 {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 34px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+  .display-accent {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--co-cyan-400);
+    text-shadow: 0 0 18px rgba(0,212,255,0.45);
+  }
+
+  /* Body — Saira */
+  .body-sub {
+    font-family: 'Saira', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--co-cyan-200);
+  }
+  .body-lead {
+    font-family: 'Saira', sans-serif;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--co-text-secondary);
+    max-width: 540px;
+  }
+  .body-fine {
+    font-family: 'Saira', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--co-text-secondary);
+  }
+
+  /* Mono — JetBrains Mono */
+  .mono-readout {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--co-cyan-300);
+  }
+  .mono-readout .dim { color: var(--co-text-muted); }
+  .mono-readout .ok  { color: var(--co-green); }
+
+  .stack-note {
+    margin-top: 36px;
+    padding: 14px 18px;
+    border: 1px solid var(--co-border-subtle);
+    border-left: 2px solid var(--co-cyan-400);
+    background: rgba(0,212,255,0.03);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    line-height: 1.7;
+    color: var(--co-text-secondary);
+    letter-spacing: 0.04em;
+  }
+  .stack-note b { color: var(--co-cyan-300); font-weight: 600; }
+  .stack-note .arrow { color: var(--co-text-muted); margin: 0 8px; }
+</style>
+</head><body>
+
+<div class="header">
+  <div class="title">Display &amp; Typographic Stack</div>
+  <div class="meta">TYPE_SYS // v2.0 // chakra-petch · saira · jetbrains-mono</div>
+</div>
+
+<div class="specimen">
+  <div class="label-col">
+    <span class="role">Hero</span>
+    <span class="spec">Chakra Petch<br>700 · 56 / 56<br>tracking 2%</span>
+  </div>
+  <div class="sample display-hero">Beyond Autonomous</div>
+</div>
+
+<div class="specimen">
+  <div class="label-col">
+    <span class="role">H2 — Section</span>
+    <span class="spec">Chakra Petch<br>600 · 34 / 38<br>tracking 4%</span>
+  </div>
+  <div class="sample display-h2">Multi-Agent Planning</div>
+</div>
+
+<div class="specimen">
+  <div class="label-col">
+    <span class="role">Tagline / Eyebrow</span>
+    <span class="spec">Chakra Petch<br>500 · 22<br>tracking 16%</span>
+  </div>
+  <div class="sample display-accent">AI Agents &amp; Automations Platform</div>
+</div>
+
+<div class="specimen">
+  <div class="label-col">
+    <span class="role">Subheading</span>
+    <span class="spec">Saira<br>600 · 22<br>tracking 6%</span>
+  </div>
+  <div class="sample body-sub">Architecture Stack</div>
+</div>
+
+<div class="specimen">
+  <div class="label-col">
+    <span class="role">Body / Lead</span>
+    <span class="spec">Saira<br>400 · 17 / 24</span>
+  </div>
+  <div class="sample body-lead">
+    Build and integrate AI agents with your data and IoT devices to automate operations across government, enterprise, and smart-city environments.
+  </div>
+</div>
+
+<div class="specimen">
+  <div class="label-col">
+    <span class="role">UI Label</span>
+    <span class="spec">Saira<br>500 · 13<br>tracking 4%</span>
+  </div>
+  <div class="sample body-fine">Cognitive Reasoning Engine — Active</div>
+</div>
+
+<div class="specimen">
+  <div class="label-col">
+    <span class="role">System Readout</span>
+    <span class="spec">JetBrains Mono<br>500 · 13<br>tracking 6%</span>
+  </div>
+  <div class="sample mono-readout">
+    SYS_STATUS<span class="dim"> // </span>OPERATIONAL<span class="dim"> // </span><span class="ok">ONLINE</span><span class="dim"> // v4.7.1</span>
+  </div>
+</div>
+
+<div class="stack-note">
+  <b>DISPLAY</b><span class="arrow">→</span>Chakra Petch<span class="arrow">·</span>purpose-built for HUD &amp; cockpit displays<br>
+  <b>BODY</b><span class="arrow">→</span>Saira<span class="arrow">·</span>technical sans with refined letterforms<br>
+  <b>MONO</b><span class="arrow">→</span>JetBrains Mono<span class="arrow">·</span>engineering-grade telemetry &amp; readouts
+</div>
+
+</body></html>

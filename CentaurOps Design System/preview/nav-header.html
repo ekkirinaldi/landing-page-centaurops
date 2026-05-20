@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+body { margin: 0; padding: 0; background: var(--co-bg-base); font-family: var(--font-mono); }
+nav { background: rgba(5,13,26,0.95); border-bottom: 1px solid rgba(0,212,255,0.15); padding: 0 24px; display: flex; align-items: center; justify-content: space-between; height: 52px; backdrop-filter: blur(10px); }
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo-mark { width: 28px; height: 28px; border: 1.5px solid var(--co-cyan-400); border-radius: 2px; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 8px rgba(0,212,255,0.35); }
+.logo-text { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.18em; color: var(--co-text-primary); text-transform: uppercase; font-weight: 700; }
+.logo-sub { font-size: 8px; color: var(--co-cyan-400); letter-spacing: 0.2em; }
+.nav-links { display: flex; gap: 24px; align-items: center; }
+.nav-link { font-size: 11px; letter-spacing: 0.14em; color: var(--co-text-secondary); text-transform: uppercase; cursor: pointer; border-bottom: 1px solid transparent; padding-bottom: 2px; transition: all 150ms; }
+.nav-link:hover { color: var(--co-cyan-400); border-bottom-color: var(--co-cyan-400); }
+.nav-link.active { color: var(--co-cyan-400); border-bottom-color: var(--co-cyan-400); }
+.nav-cta { padding: 6px 14px; border: 1px solid rgba(0,212,255,0.5); border-radius: 2px; font-size: 10px; letter-spacing: 0.14em; color: var(--co-cyan-400); text-transform: uppercase; font-weight: 700; cursor: pointer; }
+.status-bar { background: rgba(0,12,24,0.8); border-bottom: 1px solid rgba(0,212,255,0.08); padding: 3px 24px; display: flex; gap: 16px; align-items: center; }
+.status-item { font-size: 9px; color: var(--co-text-muted); letter-spacing: 0.1em; }
+.status-item span { color: var(--co-cyan-400); }
+</style>
+</head><body>
+<div class="status-bar">
+  <div class="status-item">System Status: <span>Operational</span></div>
+  <div class="status-item">// Hybrid Intel</div>
+  <div class="status-item" style="margin-left:auto">074623Z // 2026</div>
+</div>
+<nav>
+  <div class="logo">
+    <div class="logo-mark">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2L14 6V10L8 14L2 10V6L8 2Z" stroke="#00D4FF" stroke-width="1.2"/><circle cx="8" cy="8" r="2" fill="#00D4FF" opacity="0.6"/></svg>
+    </div>
+    <div><div class="logo-text">CentaurOps</div><div class="logo-sub">AI Agents Platform</div></div>
+  </div>
+  <div class="nav-links">
+    <div class="nav-link active">Platform</div>
+    <div class="nav-link">OneBattle</div>
+    <div class="nav-link">Use Cases</div>
+    <div class="nav-link">Architecture</div>
+    <div class="nav-cta">Contact Us</div>
+  </div>
+</nav>
+</body></html>

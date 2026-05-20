@@ -1,0 +1,282 @@
+/* ============================================================
+   CentaurOps Design System — Colors & Typography
+   Source: centaurops.com (analyzed April 2026)
+   ============================================================ */
+
+/* Fonts loaded via <link> in index.html */
+
+/* ============================================================
+   COLOR TOKENS — Base Scale
+   ============================================================ */
+:root {
+
+  /* --- Backgrounds --- */
+  --co-bg-void:      #020810;   /* Deepest background, behind everything */
+  --co-bg-base:      #050D1A;   /* Page / canvas background */
+  --co-bg-panel:     #0A1628;   /* Panels, cards, modals */
+  --co-bg-elevated:  #0D1F3C;   /* Elevated surfaces, dropdowns */
+  --co-bg-hover:     rgba(0, 212, 255, 0.05);
+  --co-bg-active:    rgba(0, 212, 255, 0.10);
+
+  /* --- Cyan / Primary --- */
+  --co-cyan-50:   #E0F9FF;
+  --co-cyan-100:  #B3F0FF;
+  --co-cyan-200:  #7AE6FF;
+  --co-cyan-300:  #33D8FF;
+  --co-cyan-400:  #00D4FF;   /* ← Primary accent */
+  --co-cyan-500:  #00B8E0;
+  --co-cyan-600:  #0094B8;
+  --co-cyan-700:  #006F8A;
+  --co-cyan-800:  #004D61;
+  --co-cyan-900:  #002B36;
+
+  /* --- Navy / Neutrals --- */
+  --co-navy-50:  #E8EFF8;
+  --co-navy-100: #C5D3E8;
+  --co-navy-200: #9AB0CC;
+  --co-navy-300: #7090B0;
+  --co-navy-400: #4A6080;   /* Muted / standby */
+  --co-navy-500: #304D6A;
+  --co-navy-600: #1E3550;
+  --co-navy-700: #112240;
+  --co-navy-800: #091830;
+  --co-navy-900: #040F20;
+
+  /* --- Status Colors --- */
+  --co-green:    #00FF88;   /* Active / online / success */
+  --co-green-dim:#00994D;
+  --co-amber:    #FF8C00;   /* Warning / standby */
+  --co-amber-dim:#995400;
+  --co-red:      #FF4500;   /* Alert / threat / danger */
+  --co-red-dim:  #992A00;
+  --co-purple:   #9B30FF;   /* Special / classified */
+
+  /* --- Text --- */
+  --co-text-primary:   #E0F4FF;   /* Near-white with blue cast */
+  --co-text-secondary: #7ABBD0;   /* Secondary labels */
+  --co-text-muted:     #3A5470;   /* Muted / disabled */
+  --co-text-inverse:   #050D1A;   /* Text on light/cyan backgrounds */
+
+  /* --- Borders --- */
+  --co-border-subtle:  rgba(0, 212, 255, 0.12);
+  --co-border-default: rgba(0, 212, 255, 0.25);
+  --co-border-active:  rgba(0, 212, 255, 0.65);
+  --co-border-alert:   rgba(255, 69, 0, 0.65);
+  --co-border-success: rgba(0, 255, 136, 0.50);
+
+  /* ============================================================
+     SEMANTIC COLOR ALIASES
+     ============================================================ */
+
+  --color-bg:          var(--co-bg-base);
+  --color-surface:     var(--co-bg-panel);
+  --color-surface-raised: var(--co-bg-elevated);
+  --color-accent:      var(--co-cyan-400);
+  --color-accent-dim:  var(--co-cyan-700);
+  --color-fg:          var(--co-text-primary);
+  --color-fg2:         var(--co-text-secondary);
+  --color-fg3:         var(--co-text-muted);
+  --color-border:      var(--co-border-default);
+  --color-success:     var(--co-green);
+  --color-warning:     var(--co-amber);
+  --color-danger:      var(--co-red);
+
+  /* ============================================================
+     TYPOGRAPHY TOKENS
+     ============================================================ */
+
+  /* Font families — refined HUD/technical stack
+     - Chakra Petch: purpose-built for HUD/cockpit displays, sharper than Orbitron
+     - Saira: technical sans with optional condensed cuts; supplants Rajdhani
+     - JetBrains Mono: engineering-grade mono; supplants Share Tech Mono */
+  --font-display:  'Chakra Petch', 'Arial Narrow', sans-serif;
+  --font-body:     'Saira', 'Arial', sans-serif;
+  --font-mono:     'JetBrains Mono', 'Courier New', monospace;
+
+  /* Font sizes — modular scale (ratio 1.25) */
+  --text-xs:   0.625rem;   /*  10px */
+  --text-sm:   0.75rem;    /*  12px */
+  --text-base: 0.875rem;   /*  14px */
+  --text-md:   1rem;       /*  16px */
+  --text-lg:   1.125rem;   /*  18px */
+  --text-xl:   1.375rem;   /*  22px */
+  --text-2xl:  1.75rem;    /*  28px */
+  --text-3xl:  2.25rem;    /*  36px */
+  --text-4xl:  3rem;       /*  48px */
+  --text-5xl:  4rem;       /*  64px */
+
+  /* Font weights */
+  --fw-light:   300;
+  --fw-regular: 400;
+  --fw-medium:  500;
+  --fw-semi:    600;
+  --fw-bold:    700;
+  --fw-black:   900;
+
+  /* Line heights */
+  --leading-tight:  1.1;
+  --leading-snug:   1.25;
+  --leading-normal: 1.5;
+  --leading-loose:  1.75;
+
+  /* Letter spacing */
+  --tracking-tight:  -0.02em;
+  --tracking-normal:  0em;
+  --tracking-wide:    0.08em;
+  --tracking-wider:   0.15em;
+  --tracking-widest:  0.25em;
+
+  /* ============================================================
+     SPACING SCALE (base 8px)
+     ============================================================ */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* ============================================================
+     BORDER RADIUS (sharp / military)
+     ============================================================ */
+  --radius-none:   0px;
+  --radius-sm:     2px;
+  --radius-md:     4px;
+  --radius-lg:     6px;
+  --radius-pill:   999px;
+
+  /* ============================================================
+     SHADOWS & GLOWS
+     ============================================================ */
+  --shadow-panel:     0 0 24px rgba(0, 212, 255, 0.12), inset 0 0 24px rgba(0,0,0,0.5);
+  --shadow-glow-sm:   0 0 6px  rgba(0, 212, 255, 0.50);
+  --shadow-glow-md:   0 0 14px rgba(0, 212, 255, 0.45);
+  --shadow-glow-lg:   0 0 32px rgba(0, 212, 255, 0.35);
+  --shadow-alert:     0 0 12px rgba(255, 69, 0, 0.60);
+  --shadow-success:   0 0 10px rgba(0, 255, 136, 0.45);
+  --shadow-focus:     0 0 0 2px rgba(0, 212, 255, 0.80);
+
+  /* ============================================================
+     Z-INDEX LAYERS
+     ============================================================ */
+  --z-base:    0;
+  --z-raised:  10;
+  --z-overlay: 100;
+  --z-modal:   200;
+  --z-top:     999;
+
+  /* ============================================================
+     TRANSITIONS
+     ============================================================ */
+  --transition-fast:   150ms linear;
+  --transition-base:   200ms ease-in-out;
+  --transition-slow:   350ms ease-in-out;
+}
+
+/* ============================================================
+   SEMANTIC ELEMENT STYLES
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  background:  var(--color-bg);
+  color:       var(--color-fg);
+  font-family: var(--font-body);
+  font-size:   16px;
+  line-height: var(--leading-normal);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- Headings --- */
+h1 {
+  font-family:    var(--font-display);
+  font-size:      var(--text-5xl);
+  font-weight:    var(--fw-bold);
+  line-height:    var(--leading-tight);
+  letter-spacing: var(--tracking-wide);
+  color:          var(--co-text-primary);
+  text-transform: uppercase;
+}
+
+h2 {
+  font-family:    var(--font-display);
+  font-size:      var(--text-3xl);
+  font-weight:    var(--fw-semi);
+  line-height:    var(--leading-snug);
+  letter-spacing: var(--tracking-wide);
+  color:          var(--co-text-primary);
+  text-transform: uppercase;
+}
+
+h3 {
+  font-family:    var(--font-body);
+  font-size:      var(--text-xl);
+  font-weight:    var(--fw-semi);
+  line-height:    var(--leading-snug);
+  letter-spacing: var(--tracking-wide);
+  color:          var(--co-cyan-400);
+  text-transform: uppercase;
+}
+
+h4 {
+  font-family:    var(--font-body);
+  font-size:      var(--text-lg);
+  font-weight:    var(--fw-semi);
+  letter-spacing: var(--tracking-normal);
+  color:          var(--co-text-primary);
+}
+
+h5, h6 {
+  font-family:    var(--font-mono);
+  font-size:      var(--text-sm);
+  font-weight:    var(--fw-regular);
+  letter-spacing: var(--tracking-wider);
+  color:          var(--co-text-secondary);
+  text-transform: uppercase;
+}
+
+p {
+  font-family: var(--font-body);
+  font-size:   var(--text-md);
+  font-weight: var(--fw-regular);
+  line-height: var(--leading-normal);
+  color:       var(--co-text-secondary);
+}
+
+/* --- Code / Mono --- */
+code, pre, .mono {
+  font-family: var(--font-mono);
+  font-size:   var(--text-sm);
+  color:       var(--co-cyan-300);
+  background:  rgba(0, 212, 255, 0.06);
+  border:      1px solid var(--co-border-subtle);
+  border-radius: var(--radius-sm);
+  padding:     2px 6px;
+}
+
+/* --- Label / Status text --- */
+.label-system {
+  font-family:    var(--font-mono);
+  font-size:      var(--text-xs);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color:          var(--co-text-secondary);
+}
+
+/* --- Links --- */
+a {
+  color:           var(--co-cyan-400);
+  text-decoration: none;
+  transition:      color var(--transition-fast);
+}
+a:hover {
+  color:           var(--co-cyan-300);
+  text-shadow:     var(--shadow-glow-sm);
+}

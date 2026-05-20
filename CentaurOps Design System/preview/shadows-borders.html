@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=Saira:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body {
+    margin: 0;
+    padding: 32px 28px 48px;
+    background:
+      radial-gradient(ellipse at 30% 0%, #0A1628 0%, var(--co-bg-base) 55%),
+      var(--co-bg-base);
+    min-height: 100vh;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.025) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--co-border-subtle);
+    padding-bottom: 14px;
+    margin-bottom: 32px;
+  }
+  .header .title {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--co-text-primary);
+  }
+  .header .meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--co-text-muted);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .section-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--co-cyan-400);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin: 28px 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-title::before {
+    content: '';
+    width: 14px;
+    height: 1px;
+    background: var(--co-cyan-400);
+    box-shadow: 0 0 8px rgba(0,212,255,0.6);
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--co-border-subtle), transparent);
+  }
+
+  /* Grid of sample tiles */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .tile {
+    position: relative;
+    padding: 28px 22px 22px;
+    background: var(--co-bg-panel);
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .tile-name {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--co-text-primary);
+  }
+  .tile-desc {
+    font-family: 'Saira', sans-serif;
+    font-size: 12px;
+    color: var(--co-text-secondary);
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+  .tile-css {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--co-text-muted);
+    letter-spacing: 0.04em;
+    margin-top: 14px;
+    line-height: 1.55;
+    word-break: break-word;
+  }
+  .tile-css .k { color: var(--co-cyan-300); }
+  .tile-token {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: var(--co-text-muted);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .corner {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-color: var(--co-cyan-400);
+    border-style: solid;
+    border-width: 0;
+    opacity: 0.6;
+  }
+  .corner.tl { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; }
+  .corner.tr { top: 0; right: 0; border-top-width: 1px; border-right-width: 1px; }
+  .corner.bl { bottom: 0; left: 0; border-bottom-width: 1px; border-left-width: 1px; }
+  .corner.br { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px; }
+
+  /* Glow tiles */
+  .tile.glow-sm  { box-shadow: 0 0 6px  rgba(0, 212, 255, 0.50); }
+  .tile.glow-md  { box-shadow: 0 0 14px rgba(0, 212, 255, 0.45); }
+  .tile.glow-lg  { box-shadow: 0 0 32px rgba(0, 212, 255, 0.35); }
+  .tile.panel    { box-shadow: 0 0 24px rgba(0, 212, 255, 0.12), inset 0 0 24px rgba(0,0,0,0.5); border: 1px solid var(--co-border-default); }
+  .tile.alert    { box-shadow: 0 0 12px rgba(255, 69, 0, 0.6); border: 1px solid var(--co-border-alert); }
+  .tile.success  { box-shadow: 0 0 10px rgba(0, 255, 136, 0.45); border: 1px solid var(--co-border-success); }
+  .tile.focus    { box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.8); }
+
+  /* Border tiles */
+  .border-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+  .btile {
+    position: relative;
+    padding: 22px 18px;
+    background: var(--co-bg-panel);
+    min-height: 110px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .btile-name {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .btile-spec {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--co-text-muted);
+    margin-top: 4px;
+    letter-spacing: 0.04em;
+  }
+  .btile.subtle   { border: 1px solid rgba(0, 212, 255, 0.12); }
+  .btile.subtle .btile-name { color: var(--co-text-secondary); }
+
+  .btile.default  { border: 1px solid rgba(0, 212, 255, 0.25); }
+  .btile.default .btile-name { color: var(--co-text-primary); }
+
+  .btile.active   { border: 1px solid rgba(0, 212, 255, 0.65); box-shadow: inset 0 0 18px rgba(0,212,255,0.06); }
+  .btile.active .btile-name { color: var(--co-cyan-300); }
+
+  .btile.alert    { border: 1px solid rgba(255, 69, 0, 0.65); box-shadow: inset 0 0 18px rgba(255,69,0,0.06); }
+  .btile.alert .btile-name { color: var(--co-red); }
+
+  .btile.success  { border: 1px solid rgba(0, 255, 136, 0.5); box-shadow: inset 0 0 18px rgba(0,255,136,0.05); }
+  .btile.success .btile-name { color: var(--co-green); }
+
+  .btile.dashed   { border: 1px dashed rgba(0, 212, 255, 0.35); }
+  .btile.dashed .btile-name { color: var(--co-text-secondary); }
+
+  .btile.double   { border-top: 1px solid rgba(0,212,255,0.45); border-bottom: 1px solid rgba(0,212,255,0.45); }
+  .btile.double .btile-name { color: var(--co-text-primary); }
+
+  .btile.corner-frame { border: none; }
+  .btile.corner-frame .btile-name { color: var(--co-cyan-300); }
+
+  /* Indicator dot */
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    display: inline-block;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+  .dot.cyan    { background: var(--co-cyan-400);  box-shadow: 0 0 6px rgba(0,212,255,0.8); }
+  .dot.green   { background: var(--co-green);     box-shadow: 0 0 6px rgba(0,255,136,0.8); }
+  .dot.red     { background: var(--co-red);       box-shadow: 0 0 6px rgba(255,69,0,0.8);  }
+  .dot.amber   { background: var(--co-amber);     box-shadow: 0 0 6px rgba(255,140,0,0.8); }
+</style>
+</head><body>
+
+<div class="header">
+  <div class="title">Shadows · Glow · Borders</div>
+  <div class="meta">EFFECTS_SYS // glow-only · no drop shadows</div>
+</div>
+
+<div class="section-title">Glow / Halo Effects</div>
+<div class="grid">
+
+  <div class="tile glow-sm">
+    <div class="tile-token">01</div>
+    <div>
+      <div class="tile-name"><span class="dot cyan"></span>Glow · Small</div>
+      <div class="tile-desc">Subtle accent for active inputs &amp; chips</div>
+    </div>
+    <div class="tile-css"><span class="k">box-shadow:</span> 0 0 6px rgba(0,212,255,0.50);</div>
+  </div>
+
+  <div class="tile glow-md">
+    <div class="tile-token">02</div>
+    <div>
+      <div class="tile-name"><span class="dot cyan"></span>Glow · Medium</div>
+      <div class="tile-desc">Hover / pressed states on primary controls</div>
+    </div>
+    <div class="tile-css"><span class="k">box-shadow:</span> 0 0 14px rgba(0,212,255,0.45);</div>
+  </div>
+
+  <div class="tile glow-lg">
+    <div class="tile-token">03</div>
+    <div>
+      <div class="tile-name"><span class="dot cyan"></span>Glow · Large</div>
+      <div class="tile-desc">Hero elements, key data callouts</div>
+    </div>
+    <div class="tile-css"><span class="k">box-shadow:</span> 0 0 32px rgba(0,212,255,0.35);</div>
+  </div>
+
+  <div class="tile panel">
+    <div class="tile-token">04</div>
+    <div>
+      <div class="tile-name"><span class="dot cyan"></span>Panel · HUD Surface</div>
+      <div class="tile-desc">Outer cyan halo + inset darken — the workhorse</div>
+    </div>
+    <div class="tile-css"><span class="k">box-shadow:</span> 0 0 24px rgba(0,212,255,0.12),<br>&nbsp;&nbsp;inset 0 0 24px rgba(0,0,0,0.5);</div>
+  </div>
+
+  <div class="tile alert">
+    <div class="tile-token">05</div>
+    <div>
+      <div class="tile-name"><span class="dot red"></span>Alert · Threat</div>
+      <div class="tile-desc">Critical incidents &amp; threat indicators</div>
+    </div>
+    <div class="tile-css"><span class="k">box-shadow:</span> 0 0 12px rgba(255,69,0,0.60);</div>
+  </div>
+
+  <div class="tile success">
+    <div class="tile-token">06</div>
+    <div>
+      <div class="tile-name"><span class="dot green"></span>Success · Confirmed</div>
+      <div class="tile-desc">Operations completed, agents online</div>
+    </div>
+    <div class="tile-css"><span class="k">box-shadow:</span> 0 0 10px rgba(0,255,136,0.45);</div>
+  </div>
+</div>
+
+<div class="section-title">Border Treatments</div>
+<div class="border-grid">
+
+  <div class="btile subtle">
+    <div class="btile-name">Subtle</div>
+    <div class="btile-spec">cyan / 12%</div>
+  </div>
+
+  <div class="btile default">
+    <div class="btile-name">Default</div>
+    <div class="btile-spec">cyan / 25%</div>
+  </div>
+
+  <div class="btile active">
+    <div class="btile-name">Active</div>
+    <div class="btile-spec">cyan / 65%</div>
+  </div>
+
+  <div class="btile dashed">
+    <div class="btile-name">Dashed</div>
+    <div class="btile-spec">cyan / 35% · dashed</div>
+  </div>
+
+  <div class="btile alert">
+    <div class="btile-name">Alert</div>
+    <div class="btile-spec">red / 65%</div>
+  </div>
+
+  <div class="btile success">
+    <div class="btile-name">Success</div>
+    <div class="btile-spec">green / 50%</div>
+  </div>
+
+  <div class="btile double">
+    <div class="btile-name">Rail</div>
+    <div class="btile-spec">top + bottom only</div>
+  </div>
+
+  <div class="btile corner-frame">
+    <span class="corner tl"></span>
+    <span class="corner tr"></span>
+    <span class="corner bl"></span>
+    <span class="corner br"></span>
+    <div class="btile-name">Corner Frame</div>
+    <div class="btile-spec">tactical brackets</div>
+  </div>
+
+</div>
+
+</body></html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+body { margin: 0; padding: 16px; background: var(--co-bg-base); font-family: var(--font-mono); }
+.section { font-size: 9px; color: var(--co-text-muted); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 10px; }
+.hud-block { background: var(--co-bg-panel); border: 1px solid var(--co-border-subtle); border-radius: 2px; padding: 10px 12px; margin-bottom: 10px; }
+.hud-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.hud-key { font-size: 9px; color: var(--co-text-muted); letter-spacing: 0.12em; text-transform: uppercase; }
+.hud-val { font-size: 11px; color: var(--co-cyan-400); letter-spacing: 0.08em; }
+.metric { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
+.metric-val { font-size: 22px; font-family: var(--font-display, 'Orbitron'); font-weight: 700; color: var(--co-text-primary); line-height: 1; }
+.metric-label { font-size: 8px; color: var(--co-text-muted); letter-spacing: 0.15em; text-transform: uppercase; }
+.metrics-row { display: flex; gap: 24px; padding: 12px 0; border-bottom: 1px solid var(--co-border-subtle); margin-bottom: 10px; }
+.log-entry { border-left: 2px solid var(--co-border-subtle); padding-left: 8px; margin-bottom: 6px; }
+.log-entry.active { border-color: var(--co-cyan-400); }
+.log-entry.alert { border-color: var(--co-red); }
+.log-who { font-size: 9px; color: var(--co-cyan-400); letter-spacing: 0.1em; margin-bottom: 2px; }
+.log-text { font-size: 9px; color: var(--co-text-secondary); line-height: 1.4; }
+</style>
+</head><body>
+<div class="section">Metric Readouts</div>
+<div class="hud-block">
+  <div class="metrics-row">
+    <div class="metric"><div class="metric-val">4/7</div><div class="metric-label">Agents Active</div></div>
+    <div class="metric"><div class="metric-val" style="color:var(--co-cyan-400)">31%</div><div class="metric-label">Sync Rate</div></div>
+    <div class="metric"><div class="metric-val" style="color:var(--co-green)">100%</div><div class="metric-label">Ontol. Sync</div></div>
+    <div class="metric"><div class="metric-val" style="color:var(--co-amber)">12s</div><div class="metric-label">Net Latency</div></div>
+  </div>
+  <div class="hud-row"><div class="hud-key">Coord</div><div class="hud-val">05.427°N 04.389°E</div></div>
+  <div class="hud-row"><div class="hud-key">Timestamp</div><div class="hud-val">074623Z // FULL TIME</div></div>
+  <div class="hud-row"><div class="hud-key">Crypto</div><div class="hud-val" style="color:var(--co-green)">ON // SECURE</div></div>
+</div>
+<div class="section">Agent Log Feed</div>
+<div class="hud-block" style="padding:10px 12px">
+  <div class="log-entry active"><div class="log-who">● DRONE-04</div><div class="log-text">Received task announcement. Capability assessment: 82%. Bid submitted — ETA 4.2min, fuel margin 38%.</div></div>
+  <div class="log-entry"><div class="log-who">● SWARM-CTRL</div><div class="log-text">Evaluating bids. Drone-07 selected (higher capability score). Award transmitted.</div></div>
+  <div class="log-entry alert"><div class="log-who" style="color:var(--co-red)">⚠ DRONE-06</div><div class="log-text">Resource conflict on frequency band 2.4GHz. Initiating negotiation protocol.</div></div>
+</div>
+</body></html>

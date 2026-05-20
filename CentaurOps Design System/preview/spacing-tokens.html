@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+body { margin: 0; padding: 16px; background: var(--co-bg-base); font-family: var(--font-mono); }
+.row { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.bar { background: var(--co-border-subtle); border-radius: 1px; position: relative; }
+.bar-fill { background: var(--co-cyan-400); border-radius: 1px; height: 100%; opacity: 0.6; }
+.label { font-size: 9px; color: var(--co-text-muted); letter-spacing: 0.12em; text-transform: uppercase; width: 52px; flex-shrink: 0; }
+.val { font-size: 9px; color: var(--co-text-secondary); width: 28px; text-align: right; flex-shrink: 0; }
+.section { font-size: 9px; color: var(--co-text-muted); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 8px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.token { display: flex; align-items: center; gap: 8px; }
+.swatch-box { border: 1px solid var(--co-border-subtle); border-radius: 2px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.token-name { font-size: 9px; color: var(--co-cyan-400); }
+.token-val { font-size: 8px; color: var(--co-text-muted); }
+</style>
+</head><body>
+<div class="section">Spacing Scale (base 8px)</div>
+<div>
+  <div class="row"><div class="label">space-1</div><div class="bar" style="width:200px;height:8px"><div class="bar-fill" style="width:4px"></div></div><div class="val">4px</div></div>
+  <div class="row"><div class="label">space-2</div><div class="bar" style="width:200px;height:8px"><div class="bar-fill" style="width:8px"></div></div><div class="val">8px</div></div>
+  <div class="row"><div class="label">space-3</div><div class="bar" style="width:200px;height:8px"><div class="bar-fill" style="width:12px"></div></div><div class="val">12px</div></div>
+  <div class="row"><div class="label">space-4</div><div class="bar" style="width:200px;height:10px"><div class="bar-fill" style="width:16px"></div></div><div class="val">16px</div></div>
+  <div class="row"><div class="label">space-6</div><div class="bar" style="width:200px;height:10px"><div class="bar-fill" style="width:24px"></div></div><div class="val">24px</div></div>
+  <div class="row"><div class="label">space-8</div><div class="bar" style="width:200px;height:12px"><div class="bar-fill" style="width:32px"></div></div><div class="val">32px</div></div>
+  <div class="row"><div class="label">space-12</div><div class="bar" style="width:200px;height:12px"><div class="bar-fill" style="width:48px"></div></div><div class="val">48px</div></div>
+  <div class="row"><div class="label">space-16</div><div class="bar" style="width:200px;height:14px"><div class="bar-fill" style="width:64px"></div></div><div class="val">64px</div></div>
+  <div class="row"><div class="label">space-20</div><div class="bar" style="width:200px;height:14px"><div class="bar-fill" style="width:80px"></div></div><div class="val">80px</div></div>
+  <div class="row"><div class="label">space-24</div><div class="bar" style="width:200px;height:14px"><div class="bar-fill" style="width:96px"></div></div><div class="val">96px</div></div>
+</div>
+<div class="section" style="margin-top:14px">Border Radius (sharp/military)</div>
+<div style="display:flex;gap:16px;align-items:flex-end">
+  <div style="text-align:center"><div style="width:32px;height:32px;background:var(--co-cyan-700);border-radius:0px;margin:0 auto"></div><div style="font-size:8px;color:var(--co-text-muted);margin-top:4px">none<br>0px</div></div>
+  <div style="text-align:center"><div style="width:32px;height:32px;background:var(--co-cyan-700);border-radius:2px;margin:0 auto"></div><div style="font-size:8px;color:var(--co-text-muted);margin-top:4px">sm<br>2px</div></div>
+  <div style="text-align:center"><div style="width:32px;height:32px;background:var(--co-cyan-700);border-radius:4px;margin:0 auto"></div><div style="font-size:8px;color:var(--co-text-muted);margin-top:4px">md<br>4px</div></div>
+  <div style="text-align:center"><div style="width:32px;height:32px;background:var(--co-cyan-700);border-radius:6px;margin:0 auto"></div><div style="font-size:8px;color:var(--co-text-muted);margin-top:4px">lg<br>6px</div></div>
+  <div style="text-align:center"><div style="width:48px;height:24px;background:var(--co-cyan-700);border-radius:999px;margin:0 auto;margin-top:8px"></div><div style="font-size:8px;color:var(--co-text-muted);margin-top:4px">pill<br>999px</div></div>
+</div>
+</body></html>
