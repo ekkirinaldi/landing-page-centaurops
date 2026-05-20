@@ -2,6 +2,8 @@ import Fastify from 'fastify';
 import cors from '@fastify/cors';
 import cookie from '@fastify/cookie';
 import jwt from '@fastify/jwt';
+import helmet from '@fastify/helmet';
+import rateLimit from '@fastify/rate-limit';
 import { config, AUTH_COOKIE } from './config';
 import { redis, redisSub } from './redis/client';
 import { pool } from './db/pool';
@@ -14,10 +16,12 @@ import { energyRoutes } from './routes/energy';
 import { authRoutes } from './routes/auth';
 import { startTickService } from './services/tickService';
 import { ensureAdminUser } from './services/seedAdmin';
+import { ensurePlatformData } from './services/seedPlatformData';
 
-const app = Fastify({ logger: { level: config.NODE_ENV === 'production' ? 'info' : 'debug' } });
-
-const CORS_ORIGINS = ['http://localhost:5173', 'http://localhost:8080'];
+const app = Fastify({
+  logger: { level: config.NODE_ENV === 'production' ? 'info' : 'debug' },
+  bodyLimit: 1_048_576,
+});
 
 function isPublicApiRoute(method: string, url: string): boolean {
   const path = url.split('?')[0];
@@ -28,8 +32,19 @@ function isPublicApiRoute(method: string, url: string): boolean {
 }
 
 async function main() {
+  await app.register(helmet, {
+    contentSecurityPolicy: false,
+    crossOriginEmbedderPolicy: false,
+  });
+
+  await app.register(rateLimit, {
+    global: true,
+    max: 200,
+    timeWindow: '1 minute',
+  });
+
   await app.register(cors, {
-    origin: config.NODE_ENV === 'development' ? CORS_ORIGINS : CORS_ORIGINS,
+    origin: config.corsOrigins,
     credentials: true,
   });
 
@@ -55,14 +70,15 @@ async function main() {
   });
 
   await ensureAdminUser();
+  await ensurePlatformData();
 
-  await app.register(authRoutes,       { prefix: '/api' });
-  await app.register(buildingRoutes,   { prefix: '/api' });
-  await app.register(liveRoutes,       { prefix: '/api' });
-  await app.register(workOrderRoutes,  { prefix: '/api' });
-  await app.register(alertRoutes,      { prefix: '/api' });
-  await app.register(agentRoutes,      { prefix: '/api' });
-  await app.register(energyRoutes,     { prefix: '/api' });
+  await app.register(authRoutes, { prefix: '/api' });
+  await app.register(buildingRoutes, { prefix: '/api' });
+  await app.register(liveRoutes, { prefix: '/api' });
+  await app.register(workOrderRoutes, { prefix: '/api' });
+  await app.register(alertRoutes, { prefix: '/api' });
+  await app.register(agentRoutes, { prefix: '/api' });
+  await app.register(energyRoutes, { prefix: '/api' });
 
   app.get('/health', async () => ({ status: 'ok' }));
 
@@ -82,7 +98,7 @@ async function shutdown() {
 }
 
 process.on('SIGTERM', () => void shutdown());
-process.on('SIGINT',  () => void shutdown());
+process.on('SIGINT', () => void shutdown());
 
 main().catch(e => {
   console.error('[api] startup error:', e);
