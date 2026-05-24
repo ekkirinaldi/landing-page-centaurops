@@ -4,20 +4,21 @@ import { ALERT_TICKER } from '@/design-system/data';
 import { useApp } from '@/context/AppContext';
 import { useAuth } from '@/context/AuthContext';
 import { BotMessageSquare, BellDot, LogOut } from 'lucide-react';
+import { findClusterByPath } from '@/config/nav';
 
-const BREADCRUMB_MAP: Record<string, string> = {
-  '/command-center': 'OVERVIEW // COMMAND CENTER',
-  '/spatial-twin':   'OVERVIEW // SPATIAL TWIN',
-  '/portfolio':      'PORTFOLIO // BUILDINGS',
-  '/energy':         'OPERATIONS // ENERGY & UTILITIES',
-  '/work-orders':    'MAINTENANCE // WORK ORDERS',
-};
+function resolveBreadcrumb(pathname: string): string {
+  const cluster = findClusterByPath(pathname);
+  if (!cluster) return 'CENTAUROPS';
+  const item = cluster.items.find(i => pathname === i.path || pathname.startsWith(i.path + '/'));
+  if (item) return `${cluster.label} // ${item.label.toUpperCase()}`;
+  return `${cluster.label} // INSIGHT`;
+}
 
 export function TopBar() {
   const location = useLocation();
   const { agentSidebarOpen, setAgentSidebarOpen } = useApp();
   const { user, logout } = useAuth();
-  const breadcrumb = BREADCRUMB_MAP[location.pathname] ?? 'CENTAUROPS';
+  const breadcrumb = resolveBreadcrumb(location.pathname);
   const now = new Date();
   const timeStr = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
 

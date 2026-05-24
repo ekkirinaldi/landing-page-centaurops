@@ -17,7 +17,7 @@ export function BuildingCard({ building }: BuildingCardProps) {
 
   return (
     <div
-      onClick={() => navigate(`/portfolio/${building.id}`)}
+      onClick={() => navigate(`/portfolio/buildings/${building.id}`)}
       style={{
         background: 'var(--co-bg-panel)',
         border: '1px solid var(--co-border-subtle)',

@@ -1,18 +1,13 @@
-import { lazy, Suspense } from 'react';
+import { Suspense } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { AppShell } from '@/components/layout/AppShell';
 import { ProtectedRoute } from '@/router/ProtectedRoute';
-import CommandCenter from '@/pages/CommandCenter';
-import Portfolio from '@/pages/Portfolio';
+import { CLUSTERS } from '@/config/nav';
 import BuildingDetail from '@/pages/Portfolio/BuildingDetail';
-import Energy from '@/pages/Energy';
-import WorkOrders from '@/pages/WorkOrders';
 import LandingPage from '@/pages/Landing';
 import LoginPage from '@/pages/Login';
 
-const SpatialTwin = lazy(() => import('@/pages/SpatialTwin'));
-
-function MapFallback() {
+function PageFallback() {
   return (
     <div style={{
       width: '100%', height: '100%',
@@ -21,7 +16,7 @@ function MapFallback() {
       color: 'var(--co-text-muted)', letterSpacing: 'var(--tracking-widest)',
       background: 'var(--co-bg-base)',
     }}>
-      SPATIAL TWIN // LOADING MAP ENGINE
+      LOADING //
     </div>
   );
 }
@@ -33,19 +28,52 @@ export function AppRoutes() {
       <Route path="/login" element={<LoginPage />} />
       <Route element={<ProtectedRoute />}>
         <Route element={<AppShell />}>
-          <Route path="command-center" element={<CommandCenter />} />
-          <Route path="spatial-twin" element={
-            <Suspense fallback={<MapFallback />}>
-              <SpatialTwin />
-            </Suspense>
-          } />
-          <Route path="portfolio" element={<Portfolio />} />
-          <Route path="portfolio/:id" element={<BuildingDetail />} />
-          <Route path="energy" element={<Energy />} />
-          <Route path="work-orders" element={<WorkOrders />} />
+          {CLUSTERS.map(cluster => {
+            const Insight = cluster.insight;
+            return (
+              <Route key={cluster.id} path={cluster.path.slice(1)}>
+                <Route
+                  index
+                  element={
+                    <Suspense fallback={<PageFallback />}>
+                      <Insight />
+                    </Suspense>
+                  }
+                />
+                {cluster.items.map(item => {
+                  const Cmp = item.component;
+                  return (
+                    <Route
+                      key={item.path}
+                      path={item.slug}
+                      element={
+                        <Suspense fallback={<PageFallback />}>
+                          <Cmp />
+                        </Suspense>
+                      }
+                    />
+                  );
+                })}
+                {cluster.id === 'portfolio' && (
+                  <Route path="buildings/:id" element={<BuildingDetail />} />
+                )}
+              </Route>
+            );
+          })}
+
+          <Route path="command-center" element={<Navigate to="/overview/command-center" replace />} />
+          <Route path="spatial-twin"   element={<Navigate to="/overview/spatial-twin" replace />} />
+          <Route path="energy"         element={<Navigate to="/operations/energy" replace />} />
+          <Route path="work-orders"    element={<Navigate to="/maintenance/work-orders" replace />} />
+          <Route path="portfolio/:id"  element={<LegacyPortfolioDetailRedirect />} />
         </Route>
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
+}
+
+function LegacyPortfolioDetailRedirect() {
+  const id = window.location.pathname.split('/').pop();
+  return <Navigate to={`/portfolio/buildings/${id}`} replace />;
 }

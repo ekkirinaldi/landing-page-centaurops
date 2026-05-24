@@ -8,7 +8,7 @@ export default function LoginPage() {
   const { user, loading, login } = useAuth();
   const location = useLocation();
   const from =
-    (location.state as { from?: string } | null)?.from ?? '/command-center';
+    (location.state as { from?: string } | null)?.from ?? '/overview/command-center';
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');

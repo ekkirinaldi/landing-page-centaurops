@@ -1,97 +1,18 @@
-import { useState } from 'react';
-import { NavLink, useNavigate } from 'react-router-dom';
-import {
-  LayoutDashboard, Building2, Zap, Wrench, Users,
-  Brain, Leaf, Settings, ChevronDown, ChevronRight
-} from 'lucide-react';
-
-interface NavItem {
-  label: string;
-  path: string;
-}
-
-interface NavCluster {
-  id: string;
-  icon: React.ReactNode;
-  label: string;
-  items: NavItem[];
-  primaryPath: string;
-}
-
-const CLUSTERS: NavCluster[] = [
-  {
-    id: 'overview', icon: <LayoutDashboard size={16} />, label: 'OVERVIEW', primaryPath: '/command-center',
-    items: [
-      { label: 'Command Center', path: '/command-center' },
-      { label: 'Spatial Twin',   path: '/spatial-twin' },
-    ],
-  },
-  {
-    id: 'portfolio', icon: <Building2 size={16} />, label: 'PORTFOLIO', primaryPath: '/portfolio',
-    items: [
-      { label: 'Buildings',       path: '/portfolio' },
-      { label: 'Floors & Spaces', path: '/portfolio' },
-      { label: 'Asset Registry',  path: '/portfolio' },
-    ],
-  },
-  {
-    id: 'operations', icon: <Zap size={16} />, label: 'OPERATIONS', primaryPath: '/energy',
-    items: [
-      { label: 'Energy & Utilities', path: '/energy' },
-      { label: 'HVAC & Mechanical',  path: '/energy' },
-      { label: 'Electrical',         path: '/energy' },
-      { label: 'Water & Plumbing',   path: '/energy' },
-    ],
-  },
-  {
-    id: 'maintenance', icon: <Wrench size={16} />, label: 'MAINTENANCE', primaryPath: '/work-orders',
-    items: [
-      { label: 'Work Orders',          path: '/work-orders' },
-      { label: 'Preventive Maint.',    path: '/work-orders' },
-      { label: 'Inventory & Spares',   path: '/work-orders' },
-      { label: 'Vendors & Contracts',  path: '/work-orders' },
-    ],
-  },
-  {
-    id: 'tenants', icon: <Users size={16} />, label: 'TENANTS', primaryPath: '/portfolio',
-    items: [
-      { label: 'Tenant Directory',    path: '/portfolio' },
-      { label: 'Service Requests',    path: '/portfolio' },
-      { label: 'Utility Recharges',   path: '/portfolio' },
-    ],
-  },
-  {
-    id: 'intelligence', icon: <Brain size={16} />, label: 'INTELLIGENCE', primaryPath: '/command-center',
-    items: [
-      { label: 'AI Copilot',          path: '/command-center' },
-      { label: 'Predictive Analytics',path: '/command-center' },
-      { label: 'Alarms & Incidents',  path: '/command-center' },
-      { label: 'Reports & BI',        path: '/command-center' },
-    ],
-  },
-  {
-    id: 'governance', icon: <Leaf size={16} />, label: 'GOVERNANCE', primaryPath: '/command-center',
-    items: [
-      { label: 'ESG & Sustainability', path: '/command-center' },
-      { label: 'Compliance & Audit',   path: '/command-center' },
-    ],
-  },
-  {
-    id: 'admin', icon: <Settings size={16} />, label: 'ADMIN', primaryPath: '/command-center',
-    items: [
-      { label: 'Users & Roles',   path: '/command-center' },
-      { label: 'Integrations',    path: '/command-center' },
-      { label: 'System Health',   path: '/command-center' },
-    ],
-  },
-];
-
-const ACTIVE_ROUTES = ['/command-center', '/spatial-twin', '/portfolio', '/energy', '/work-orders'];
+import { useEffect, useState } from 'react';
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { ChevronDown, ChevronRight } from 'lucide-react';
+import { CLUSTERS, findClusterByPath } from '@/config/nav';
 
 export function LeftNav() {
-  const [expanded, setExpanded] = useState<string | null>('overview');
-  const [hovered, setHovered] = useState(false);
+  const { pathname } = useLocation();
   const navigate = useNavigate();
+  const activeCluster = findClusterByPath(pathname);
+  const [expanded, setExpanded] = useState<string | null>(activeCluster?.id ?? 'overview');
+  const [hovered, setHovered] = useState(false);
+
+  useEffect(() => {
+    if (activeCluster) setExpanded(activeCluster.id);
+  }, [activeCluster?.id]);
 
   return (
     <div
@@ -113,15 +34,17 @@ export function LeftNav() {
       <div style={{ flex: 1, overflowY: 'auto', overflowX: 'hidden', padding: '8px 0' }}>
         {CLUSTERS.map(cluster => {
           const isOpen = expanded === cluster.id;
+          const isActiveCluster = activeCluster?.id === cluster.id;
           return (
             <div key={cluster.id}>
-              {/* Cluster header */}
               <button
                 onClick={() => {
                   if (!hovered) {
-                    navigate(cluster.primaryPath);
+                    navigate(cluster.path);
+                  } else if (isOpen) {
+                    navigate(cluster.path);
                   } else {
-                    setExpanded(isOpen ? null : cluster.id);
+                    setExpanded(cluster.id);
                   }
                 }}
                 style={{
@@ -133,7 +56,7 @@ export function LeftNav() {
                   background: 'transparent',
                   border: 'none',
                   cursor: 'pointer',
-                  color: isOpen ? 'var(--co-cyan-400)' : 'var(--co-text-muted)',
+                  color: isOpen || isActiveCluster ? 'var(--co-cyan-400)' : 'var(--co-text-muted)',
                   transition: 'color 150ms',
                   whiteSpace: 'nowrap',
                   textAlign: 'left',
@@ -158,33 +81,33 @@ export function LeftNav() {
                 )}
               </button>
 
-              {/* Sub-items */}
-              {hovered && isOpen && cluster.items.map(item => (
-                <NavLink
-                  key={item.path + item.label}
-                  to={item.path}
-                  style={({ isActive }) => ({
-                    display: 'flex',
-                    alignItems: 'center',
-                    padding: '6px 20px 6px 46px',
-                    fontFamily: 'var(--font-body)',
-                    fontSize: 'var(--text-sm)',
-                    color: isActive && ACTIVE_ROUTES.includes(item.path)
-                      ? 'var(--co-cyan-400)'
-                      : 'var(--co-text-muted)',
-                    background: 'transparent',
-                    textDecoration: 'none',
-                    whiteSpace: 'nowrap',
-                    borderLeft: isActive && ACTIVE_ROUTES.includes(item.path)
-                      ? '2px solid var(--co-cyan-400)'
-                      : '2px solid transparent',
-                    marginLeft: -2,
-                    transition: 'color 150ms',
-                  })}
-                >
-                  {item.label}
-                </NavLink>
-              ))}
+              {hovered && isOpen && cluster.items.map(item => {
+                const itemActive = pathname === item.path || pathname.startsWith(item.path + '/');
+                return (
+                  <NavLink
+                    key={item.path}
+                    to={item.path}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      padding: '6px 20px 6px 46px',
+                      fontFamily: 'var(--font-body)',
+                      fontSize: 'var(--text-sm)',
+                      color: itemActive ? 'var(--co-cyan-400)' : 'var(--co-text-muted)',
+                      background: 'transparent',
+                      textDecoration: 'none',
+                      whiteSpace: 'nowrap',
+                      borderLeft: itemActive
+                        ? '2px solid var(--co-cyan-400)'
+                        : '2px solid transparent',
+                      marginLeft: -2,
+                      transition: 'color 150ms',
+                    }}
+                  >
+                    {item.label}
+                  </NavLink>
+                );
+              })}
             </div>
           );
         })}

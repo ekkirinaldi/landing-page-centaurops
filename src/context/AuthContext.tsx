@@ -55,7 +55,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [refreshUser]);
 
   const login = useCallback(
-    async (email: string, password: string, redirectTo = '/command-center') => {
+    async (email: string, password: string, redirectTo = '/overview/command-center') => {
       const res = await fetch('/api/auth/login', {
         method: 'POST',
         credentials: 'include',

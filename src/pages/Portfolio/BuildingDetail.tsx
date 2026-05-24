@@ -27,7 +27,7 @@ export default function BuildingDetail() {
       {/* Header */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
         <button
-          onClick={() => navigate('/portfolio')}
+          onClick={() => navigate('/portfolio/buildings')}
           style={{ background: 'transparent', border: '1px solid var(--co-border-subtle)', borderRadius: 'var(--radius-sm)', color: 'var(--co-text-muted)', padding: '5px 8px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 4, fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)' }}
         >
           <ArrowLeft size={12} /> PORTFOLIO

@@ -75,7 +75,7 @@ export function SpatialPreview() {
     <div style={{ position: 'relative', borderRadius: 'var(--radius-md)', overflow: 'hidden', border: '1px solid var(--co-border-default)' }}>
       <div ref={containerRef} style={{ height: 220, width: '100%' }} />
       <button
-        onClick={() => navigate('/spatial-twin')}
+        onClick={() => navigate('/overview/spatial-twin')}
         style={{
           position: 'absolute', top: 8, right: 8,
           background: 'rgba(5,13,26,0.85)',
