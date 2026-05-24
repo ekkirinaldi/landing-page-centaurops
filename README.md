@@ -76,6 +76,12 @@ npm run dev
 
 Or run the full stack with Docker (`docker compose up -d --build`) and sign in at http://localhost:8080/login.
 
+If login fails after changing `.env`, reset local auth + seed:
+
+```bash
+./scripts/local-reset-auth.sh
+```
+
 ## Local development
 
 ```bash
