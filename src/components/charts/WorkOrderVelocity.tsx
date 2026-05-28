@@ -1,8 +1,10 @@
 import { useMemo } from 'react';
 import ReactECharts from 'echarts-for-react';
+import { useDriftingMultiSeries } from '@/hooks/useDriftingChartData';
 
 interface WorkOrderVelocityProps {
   height?: number;
+  animate?: boolean;
 }
 
 function genWOHistory() {
@@ -16,10 +18,15 @@ function genWOHistory() {
   return { days, created, closed };
 }
 
-export function WorkOrderVelocity({ height = 140 }: WorkOrderVelocityProps) {
-  const { days, created, closed } = useMemo(genWOHistory, []);
+export function WorkOrderVelocity({ height = 140, animate = true }: WorkOrderVelocityProps) {
+  const initial = useMemo(() => genWOHistory(), []);
+  const driftedSeries = useDriftingMultiSeries([initial.created, initial.closed], { enabled: animate, jitter: 2 });
+  const created = driftedSeries[0] ?? initial.created;
+  const closed = driftedSeries[1] ?? initial.closed;
+  const { days } = initial;
 
   const option = useMemo(() => ({
+    animation: animate,
     tooltip: { trigger: 'axis' },
     legend: {
       data: ['Created', 'Closed'],
@@ -49,7 +56,7 @@ export function WorkOrderVelocity({ height = 140 }: WorkOrderVelocityProps) {
         itemStyle: { color: '#00FF88', borderRadius: [2, 2, 0, 0] },
       },
     ],
-  }), [days, created, closed]);
+  }), [days, created, closed, animate]);
 
   return <ReactECharts option={option} style={{ height }} theme="centaurops" opts={{ renderer: 'svg' }} />;
 }

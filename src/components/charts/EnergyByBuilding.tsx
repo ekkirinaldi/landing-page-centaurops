@@ -5,15 +5,17 @@ import type { ProjectedBuilding } from '@/types/building';
 interface EnergyByBuildingProps {
   buildings: ProjectedBuilding[];
   height?: number;
+  animate?: boolean;
 }
 
-export function EnergyByBuilding({ buildings, height = 200 }: EnergyByBuildingProps) {
+export function EnergyByBuilding({ buildings, height = 200, animate = true }: EnergyByBuildingProps) {
   const sorted = useMemo(() =>
     [...buildings].sort((a, b) => b.live.energy - a.live.energy),
     [buildings]
   );
 
   const option = useMemo(() => ({
+    animation: animate,
     tooltip: { trigger: 'axis', axisPointer: { type: 'none' } },
     grid: { left: 80, right: 40, top: 8, bottom: 8 },
     xAxis: {
@@ -45,7 +47,7 @@ export function EnergyByBuilding({ buildings, height = 200 }: EnergyByBuildingPr
         fontFamily: "'JetBrains Mono'", fontSize: 9, color: '#7ABBD0',
       },
     }],
-  }), [sorted]);
+  }), [sorted, animate]);
 
   return <ReactECharts option={option} style={{ height }} theme="centaurops" opts={{ renderer: 'svg' }} />;
 }

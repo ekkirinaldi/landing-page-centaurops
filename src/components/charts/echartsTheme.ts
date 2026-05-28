@@ -1,6 +1,9 @@
 export const CENTAUROPS_THEME = {
   color: ['#00D4FF', '#00FF88', '#FF8C00', '#FF4500', '#9B30FF', '#33D8FF', '#006F8A'],
   backgroundColor: 'transparent',
+  animation: true,
+  animationDuration: 800,
+  animationEasing: 'cubicOut',
   textStyle: {
     fontFamily: "'JetBrains Mono', monospace",
     color: '#7ABBD0',

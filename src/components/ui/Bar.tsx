@@ -1,3 +1,5 @@
+import { useAnimatedNumber } from '@/hooks/useAnimatedNumber';
+
 interface BarProps {
   value: number;
   max?: number;
@@ -5,6 +7,7 @@ interface BarProps {
   showValue?: boolean;
   height?: number;
   color?: 'cyan' | 'green' | 'amber' | 'red';
+  animate?: boolean;
 }
 
 const COLOR_MAP = {
@@ -22,10 +25,15 @@ function resolveColor(value: number, max: number): 'green' | 'cyan' | 'amber' | 
   return 'red';
 }
 
-export function Bar({ value, max = 100, label, showValue = false, height = 3, color }: BarProps) {
-  const pct = Math.min(100, Math.max(0, (value / max) * 100));
-  const c = color ?? resolveColor(value, max);
+export function Bar({
+  value, max = 100, label, showValue = false, height = 3, color, animate = true,
+}: BarProps) {
+  const { display } = useAnimatedNumber(value, { enabled: animate, decimals: 0 });
+  const shown = animate ? display : value;
+  const pct = Math.min(100, Math.max(0, (shown / max) * 100));
+  const c = color ?? resolveColor(shown, max);
   const { fill, glow } = COLOR_MAP[c];
+  const suffix = max === 100 ? '%' : '';
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
@@ -38,7 +46,7 @@ export function Bar({ value, max = 100, label, showValue = false, height = 3, co
           )}
           {showValue && (
             <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', color: fill }}>
-              {value}{max === 100 ? '%' : ''}
+              {Math.round(shown)}{suffix}
             </span>
           )}
         </div>

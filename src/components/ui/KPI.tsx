@@ -1,4 +1,5 @@
 import { Spark } from './Spark';
+import { useAnimatedNumber, parseAnimatableValue } from '@/hooks/useAnimatedNumber';
 
 interface KPIProps {
   label: string;
@@ -9,6 +10,7 @@ interface KPIProps {
   sparkData?: number[];
   glow?: boolean;
   large?: boolean;
+  animate?: boolean;
 }
 
 const DELTA_COLOR: Record<string, string> = {
@@ -17,7 +19,42 @@ const DELTA_COLOR: Record<string, string> = {
   neutral: 'var(--co-text-muted)',
 };
 
-export function KPI({ label, value, unit, delta, deltaKind = 'neutral', sparkData, glow, large }: KPIProps) {
+function formatDisplay(n: number, decimals: number): string {
+  if (decimals <= 0) return String(Math.round(n));
+  return n.toFixed(decimals);
+}
+
+function KPIValue({ value, large, animate }: { value: string | number; large?: boolean; animate: boolean }) {
+  const parsed = parseAnimatableValue(value);
+  const { display, isAnimating } = useAnimatedNumber(parsed?.numeric ?? 0, {
+    enabled: animate && parsed != null,
+    decimals: parsed?.decimals,
+  });
+
+  const text = parsed && animate
+    ? `${formatDisplay(display, parsed.decimals)}${parsed.suffix}`
+    : String(value);
+
+  return (
+    <span
+      className={isAnimating ? 'kpi-flash' : undefined}
+      style={{
+        fontFamily: 'var(--font-display)',
+        fontSize: large ? 'var(--text-3xl)' : 'var(--text-2xl)',
+        fontWeight: 600,
+        color: 'var(--co-text-primary)',
+        lineHeight: 1,
+        letterSpacing: '-0.01em',
+      }}
+    >
+      {text}
+    </span>
+  );
+}
+
+export function KPI({
+  label, value, unit, delta, deltaKind = 'neutral', sparkData, glow, large, animate = true,
+}: KPIProps) {
   return (
     <div style={{
       display: 'flex',
@@ -41,16 +78,7 @@ export function KPI({ label, value, unit, delta, deltaKind = 'neutral', sparkDat
       </span>
 
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 4 }}>
-        <span style={{
-          fontFamily: 'var(--font-display)',
-          fontSize: large ? 'var(--text-3xl)' : 'var(--text-2xl)',
-          fontWeight: 600,
-          color: 'var(--co-text-primary)',
-          lineHeight: 1,
-          letterSpacing: '-0.01em',
-        }}>
-          {value}
-        </span>
+        <KPIValue value={value} large={large} animate={animate} />
         {unit && (
           <span style={{
             fontFamily: 'var(--font-mono)',

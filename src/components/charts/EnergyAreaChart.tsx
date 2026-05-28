@@ -5,10 +5,12 @@ import type { EnergyCurvePoint } from '@/design-system/data';
 interface EnergyAreaChartProps {
   data: EnergyCurvePoint[];
   height?: number;
+  animate?: boolean;
 }
 
-export function EnergyAreaChart({ data, height = 180 }: EnergyAreaChartProps) {
+export function EnergyAreaChart({ data, height = 180, animate = true }: EnergyAreaChartProps) {
   const option = useMemo(() => ({
+    animation: animate,
     tooltip: { trigger: 'axis', formatter: (p: { dataIndex: number; value: number }[]) => `${p[0]?.dataIndex}:00  ${p[0]?.value?.toLocaleString()} kW` },
     grid: { left: 40, right: 12, top: 12, bottom: 24 },
     xAxis: {
@@ -44,7 +46,7 @@ export function EnergyAreaChart({ data, height = 180 }: EnergyAreaChartProps) {
         },
       },
     ],
-  }), [data]);
+  }), [data, animate]);
 
   return <ReactECharts option={option} style={{ height }} theme="centaurops" opts={{ renderer: 'svg' }} />;
 }

@@ -19,12 +19,13 @@ interface TopicScaffoldProps {
   kpis: ClusterKPI[];
   breakdownTitle?: string;
   breakdown?: TopicBreakdownRow[];
+  charts?: ReactNode;
   panels?: ReactNode;
   status?: 'PREVIEW' | 'BETA' | 'LIVE';
 }
 
 export function TopicScaffold({
-  title, code, kpis, breakdownTitle, breakdown, panels, status = 'PREVIEW',
+  title, code, kpis, breakdownTitle, breakdown, charts, panels, status = 'PREVIEW',
 }: TopicScaffoldProps) {
   return (
     <div style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -79,6 +80,12 @@ export function TopicScaffold({
             ))}
           </div>
         </Panel>
+      )}
+
+      {charts && (
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: 12 }}>
+          {charts}
+        </div>
       )}
 
       {panels}
