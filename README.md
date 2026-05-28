@@ -66,7 +66,10 @@ Set these in `.env` (Docker) or export for `api` dev. **Production** (`NODE_ENV=
 `npm run dev` proxies `/api` to `http://localhost:3001`. Start the API alongside the frontend:
 
 ```bash
-# terminal 1 — API (from repo root)
+# Postgres + Redis (Docker), API + web (local)
+docker compose up -d db redis
+
+# terminal 1 — API (loads repo root .env / .env.local automatically)
 cd api && npm install && npm run dev
 
 # terminal 2 — web
@@ -153,6 +156,40 @@ The nginx config (`docker/nginx.conf`) listens on **8080** (non-root), adds secu
 4. `docker compose build --no-cache && docker compose up -d`
 5. Confirm `/etc/nginx/sites-enabled/centaurops` proxies to `127.0.0.1:$WEB_HOST_PORT` (container port **8080**).
 6. Verify `curl -I https://centaurops.com` shows security headers and login works.
+
+## Services
+
+Standalone backend services live under `services/`. Each has its own
+README with a quickstart.
+
+### space-reader
+
+WiFi CSI presence-detection mesh. 5× ESP32-WROOM-32U boards send CSI
+amplitude data over UDP to a FastAPI backend that computes per-node motion
+scores and streams them to the React dashboard at `/operations/space-reader`.
+
+```bash
+# With Docker Compose (recommended)
+docker compose up -d space-reader
+
+# Or run the backend locally (boards must be on WiFi)
+cd services/space-reader/backend
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn server:app --host 0.0.0.0 --port 8000
+
+# Then start the frontend as normal (npm run dev)
+# Dashboard: http://localhost:5173/operations/space-reader
+```
+
+Point ESP32 firmware at your host IP on UDP port **5566** (default). With
+Compose, UDP is published on `0.0.0.0:5566`; override with
+`SPACE_READER_UDP_BIND` / `SPACE_READER_UDP_PORT` in `.env`.
+
+Full setup, flashing instructions, and node inventory:
+[`services/space-reader/README.md`](services/space-reader/README.md)
+
+---
 
 ## Project layout
 

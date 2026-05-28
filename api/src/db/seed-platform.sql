@@ -4,14 +4,14 @@ INSERT INTO buildings (id, code, name, location, type, floors, built_year, gross
   base_occupancy, base_energy, base_water, base_hvac, base_co2, base_alerts, base_wo, base_tenants, base_lease_exp_days,
   lng, lat, grp)
 VALUES
-  ('agb', 'AGB-01', 'Artha Graha Building', 'SCBD Lot 26',    'OFFICE', 35, 1992, '64,200',  'office_slab',   92, 4180, 142, 'NOM', 612, 1,  7, 42, 14,  106.8227, -6.2244, 'artha-graha'),
-  ('eqt', 'EQT-09', 'Equity Tower',          'SCBD Lot 9',     'OFFICE', 49, 2010, '128,000', 'office_spire',  88, 6240, 188, 'NOM', 698, 2, 11, 58, 33,  106.8219, -6.2248, NULL),
-  ('pp',  'PPM-03', 'Pacific Place Mall',     'SCBD Lot 3–5',   'RETAIL',  6, 2007, '155,000', 'retail_podium', 78, 8920, 412, 'NOM', 740, 0, 14,312,  7,  106.8214, -6.2254, 'artha-graha'),
-  ('ppo', 'PPO-04', 'Pacific Place Office',   'SCBD Lot 3–5',   'OFFICE', 39, 2008, '85,400',  'office_curve',  95, 5104, 165, 'NOM', 645, 1,  6, 31, 22,  106.8217, -6.2248, 'artha-graha'),
-  ('rcj', 'RCJ-05', 'The Ritz-Carlton',       'Pacific Place',  'HOTEL',  25, 2008, '42,800',  'hotel_tower',   84, 3620, 528, 'NOM', 580, 0,  9,  1,  0,  106.8208, -6.2259, 'artha-graha'),
-  ('trt', 'TRT-28', 'Treasury Tower',         'SCBD Lot 28',    'OFFICE', 56, 2018, '156,000', 'office_glass',  90, 7280, 215, 'NOM', 672, 3, 12, 64, 41,  106.8231, -6.2236, NULL),
-  ('eng', 'ENG-14', 'The Energy Tower',       'SCBD Lot 11A',   'OFFICE', 42, 2012, '98,200',  'office_finned', 86, 5680, 178, 'NOM', 658, 1,  8, 39, 19,  106.8225, -6.2250, NULL),
-  ('jwm', 'JWM-MK', 'JW Marriott',            'Mega Kuningan',  'HOTEL',  33, 2002, '58,700',  'hotel_round',   79, 3940, 612, 'NOM', 595, 0,  5,  1,  0,  106.8275, -6.2198, NULL)
+  ('agb', 'AGB-01', 'Artha Graha Building', 'SCBD Lot 26',    'OFFICE', 35, 1992, '64,200',  'office_slab',   92, 4180, 142, 'NOM', 612, 1,  7, 42, 14,  106.8110714, -6.2246294, 'artha-graha'),
+  ('eqt', 'EQT-09', 'Equity Tower',          'SCBD Lot 9',     'OFFICE', 49, 2010, '128,000', 'office_spire',  88, 6240, 188, 'NOM', 698, 2, 11, 58, 33,  106.8084819, -6.2263056, NULL),
+  ('pp',  'PPM-03', 'Pacific Place Mall',     'SCBD Lot 3–5',   'RETAIL',  6, 2007, '155,000', 'retail_podium', 78, 8920, 412, 'NOM', 740, 0, 14,312,  7,  106.8098547, -6.2247655, 'artha-graha'),
+  ('ppo', 'PPO-04', 'Pacific Place Office',   'SCBD Lot 3–5',   'OFFICE', 39, 2008, '85,400',  'office_curve',  95, 5104, 165, 'NOM', 645, 1,  6, 31, 22,  106.8098275, -6.2237985, 'artha-graha'),
+  ('rcj', 'RCJ-05', 'The Ritz-Carlton',       'Pacific Place',  'HOTEL',  25, 2008, '42,800',  'hotel_tower',   84, 3620, 528, 'NOM', 580, 0,  9,  1,  0,  106.8099079, -6.2242537, 'artha-graha'),
+  ('trt', 'TRT-28', 'Treasury Tower',         'SCBD Lot 28',    'OFFICE', 56, 2018, '156,000', 'office_glass',  90, 7280, 215, 'NOM', 672, 3, 12, 64, 41,  106.8062975, -6.2279293, NULL),
+  ('eng', 'ENG-14', 'The Energy Tower',       'SCBD Lot 11A',   'OFFICE', 42, 2012, '98,200',  'office_finned', 86, 5680, 178, 'NOM', 658, 1,  8, 39, 19,  106.8065681, -6.2257124, NULL),
+  ('jwm', 'JWM-MK', 'JW Marriott',            'Mega Kuningan',  'HOTEL',  33, 2002, '58,700',  'hotel_round',   79, 3940, 612, 'NOM', 595, 0,  5,  1,  0,  106.8271706, -6.2270735, NULL)
 ON CONFLICT (id) DO UPDATE SET
   code = EXCLUDED.code, name = EXCLUDED.name, location = EXCLUDED.location, type = EXCLUDED.type,
   floors = EXCLUDED.floors, built_year = EXCLUDED.built_year, gross_area = EXCLUDED.gross_area,

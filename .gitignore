@@ -12,6 +12,17 @@
 /dist
 /api/dist
 
+# space-reader service
+/services/*/backend/.venv/
+/services/*/backend/__pycache__/
+/services/*/backend/**/__pycache__/
+/services/*/backend/.pytest_cache/
+/services/*/firmware/ESP32-CSI-Tool/
+/services/*/firmware/build/
+/services/*/firmware/sdkconfig
+/services/*/firmware/sdkconfig.old
+/services/*/.env
+
 # Environment files
 .env
 .env.local

@@ -1,3 +1,4 @@
+import './loadEnv';
 import { z } from 'zod';
 
 const DEFAULT_JWT_SECRET = 'change-me-in-production-min-16-chars';
@@ -6,12 +7,12 @@ const DEFAULT_ADMIN_PASSWORD = 'changeme';
 const envSchema = z.object({
   NODE_ENV: z.string().default('development'),
   PORT: z.coerce.number().default(3001),
-  POSTGRES_HOST: z.string().default('db'),
+  POSTGRES_HOST: z.string().default('localhost'),
   POSTGRES_PORT: z.coerce.number().default(5432),
   POSTGRES_USER: z.string().min(1),
   POSTGRES_PASSWORD: z.string().min(1),
   POSTGRES_DB: z.string().min(1),
-  REDIS_URL: z.string().default('redis://redis:6379'),
+  REDIS_URL: z.string().default('redis://localhost:6379'),
   JWT_SECRET: z.string().min(16),
   ADMIN_EMAIL: z.string().email().or(z.string().min(3)),
   ADMIN_PASSWORD: z.string().min(8).max(128),

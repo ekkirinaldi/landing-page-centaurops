@@ -16,6 +16,8 @@ services:
       timeout: 5s
       retries: 10
       start_period: 10s
+    ports:
+      - "127.0.0.1:5432:5432"
     networks:
       - internal
     restart: unless-stopped
@@ -29,6 +31,8 @@ services:
       interval: 5s
       timeout: 3s
       retries: 5
+    ports:
+      - "127.0.0.1:6379:6379"
     networks:
       - internal
     restart: unless-stopped
@@ -62,6 +66,27 @@ services:
       timeout: 5s
       retries: 5
       start_period: 15s
+    networks:
+      - internal
+    restart: unless-stopped
+
+  space-reader:
+    build:
+      context: ./services/space-reader/backend
+      dockerfile: Dockerfile
+    container_name: centaurops-space-reader
+    environment:
+      UDP_PORT: ${SPACE_READER_UDP_PORT:-5566}
+      HTTP_PORT: 8000
+    ports:
+      - "${SPACE_READER_UDP_BIND:-0.0.0.0}:${SPACE_READER_UDP_PORT:-5566}:5566/udp"
+      - "${SPACE_READER_HTTP_BIND:-127.0.0.1}:${SPACE_READER_HTTP_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
     networks:
       - internal
     restart: unless-stopped
