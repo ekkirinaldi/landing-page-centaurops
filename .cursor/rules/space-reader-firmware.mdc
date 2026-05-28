@@ -1,0 +1,48 @@
+---
+description: Space Reader ESP32 firmware — flash scripts, sr_udp, TX flood IPs
+globs:
+  - "services/space-reader/firmware/**"
+  - "services/space-reader/scripts/flash-*.sh"
+  - "services/space-reader/scripts/find-mac-ip.sh"
+alwaysApply: false
+---
+
+# Space Reader firmware
+
+## All nodes use `active_sta`
+
+TX and RX run the **same** STA firmware. TX is an RX with `SR_NODE_ID="tx"`.
+
+Flash RX:
+
+```bash
+source ~/.zshrc && get_idf
+./services/space-reader/scripts/flash-rx.sh /dev/cu.usbserial-XXXX rx_1
+```
+
+Flash TX (same image, different node id):
+
+```bash
+./services/space-reader/scripts/flash-rx.sh /dev/cu.usbserial-XXXX tx
+```
+
+`flash-rx.sh` substitutes `SR_MAC_IP` (from `find-mac-ip.sh`) and `SR_NODE_ID` in `_components/sr_udp.h`, then builds `active_sta`.
+
+## Files to edit before mass reflash
+
+| Change | File |
+|--------|------|
+| Mac UDP destination | `_components/sr_udp.h` → `SR_MAC_IP` (or let flash script set it) |
+| Per-board identity | flash script arg: `rx_1` … `rx_4` or `tx` |
+| TX flood targets | `_components/sockets_component.h` → `SR_RX_IPS[]` |
+| WiFi credentials | `active_sta/sdkconfig.defaults` then `idf.py reconfigure` |
+
+## CSI → UDP path
+
+`csi_component.h` calls `sr_udp_send_csi()` **before** optional serial print. `CONFIG_SEND_CSI_TO_SERIAL=n` in `sdkconfig.defaults` — safe to leave USB connected for power.
+
+## idf.py + venv
+
+Never run `idf.py` with the backend `.venv` active. Flash scripts strip `.venv` from `PATH` and `unset VIRTUAL_ENV`.
+
+Optional serial monitor after flash: `FLASH_MONITOR=1 ./scripts/flash-rx.sh …`

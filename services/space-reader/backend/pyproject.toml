@@ -1,0 +1,9 @@
+[project]
+name = "space-reader-backend"
+version = "0.1.0"
+description = "FastAPI backend ingesting WiFi CSI from ESP32 mesh for human presence detection"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

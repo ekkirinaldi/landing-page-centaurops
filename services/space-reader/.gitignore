@@ -1,0 +1,14 @@
+backend/.venv/
+backend/__pycache__/
+backend/**/__pycache__/
+backend/.pytest_cache/
+
+firmware/ESP32-CSI-Tool/
+firmware/build/
+firmware/sdkconfig
+firmware/sdkconfig.old
+
+*.csv
+*.pcap
+*.log
+.env

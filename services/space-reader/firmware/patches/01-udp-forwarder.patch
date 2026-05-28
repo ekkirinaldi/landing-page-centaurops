@@ -1,0 +1,51 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+Subject: [PATCH] active_sta: forward CSI lines to Mac via UDP
+
+Adds a small UDP sender that mirrors the serial CSI_DATA output to a
+configured Mac IP. The IP and node ID are injected at flash time by
+scripts/flash-rx.sh via sed substitution of the __SPACE_READER_*__ tokens.
+
+Note: line numbers below are approximate. If `git apply` fails, see
+firmware/patches/main_c_snippet.c and apply the blocks manually.
+---
+ active_sta/main/main.c | 41 +++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+
+diff --git a/active_sta/main/main.c b/active_sta/main/main.c
+--- a/active_sta/main/main.c
++++ b/active_sta/main/main.c
+@@ -1,6 +1,13 @@
+ #include "freertos/FreeRTOS.h"
+ #include "freertos/task.h"
++#include "lwip/sockets.h"
++#include "lwip/netdb.h"
+ #include "esp_wifi.h"
+ #include "esp_event.h"
+ #include "esp_log.h"
+ #include "nvs_flash.h"
++
++/* --- space-reader UDP forwarder (injected by flash-rx.sh) --- */
++#define SPACE_READER_MAC_IP   "__SPACE_READER_MAC_IP__"
++#define SPACE_READER_NODE_ID  "__SPACE_READER_NODE_ID__"
++#define SPACE_READER_UDP_PORT 5566
++
++static int sr_udp_sock = -1;
++static struct sockaddr_in sr_dest_addr;
++
++static void sr_udp_init(void) {
++    sr_udp_sock = socket(AF_INET, SOCK_DGRAM, IPPROTO_IP);
++    if (sr_udp_sock < 0) return;
++    sr_dest_addr.sin_family = AF_INET;
++    sr_dest_addr.sin_port = htons(SPACE_READER_UDP_PORT);
++    sr_dest_addr.sin_addr.s_addr = inet_addr(SPACE_READER_MAC_IP);
++}
++
++static void sr_udp_send(const char *line) {
++    if (sr_udp_sock < 0) return;
++    char buf[2048];
++    int n = snprintf(buf, sizeof(buf), "node_id=%s,%s", SPACE_READER_NODE_ID, line);
++    if (n <= 0) return;
++    sendto(sr_udp_sock, buf, n, 0,
++           (struct sockaddr *)&sr_dest_addr, sizeof(sr_dest_addr));
++}
++/* --- end space-reader block --- */

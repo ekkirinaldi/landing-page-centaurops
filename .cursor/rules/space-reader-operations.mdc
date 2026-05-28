@@ -1,0 +1,43 @@
+---
+description: Space Reader ops — Mac UDP backend, Docker, dashboard, reflash triggers
+globs:
+  - "services/space-reader/**"
+  - "src/pages/Operations/SpaceReader*.tsx"
+  - "src/hooks/useSpaceReader*.ts"
+  - "docker/nginx.conf"
+alwaysApply: false
+---
+
+# Space Reader operations
+
+## Mac backend (required for UDP)
+
+Docker on macOS does **not** reliably forward LAN UDP into containers. Do **not** run `space-reader` in Docker on a Mac dev machine.
+
+```bash
+docker compose stop space-reader   # if it was started
+cd services/space-reader/backend && source .venv/bin/activate
+uvicorn server:app --host 0.0.0.0 --port 8000
+```
+
+Web UI at `http://localhost:8080` proxies `/space-reader/` → `host.docker.internal:8000` via `docker/nginx.conf`.
+
+## Verify mesh health
+
+```bash
+curl -s http://127.0.0.1:8000/debug/nodes | python3 -m json.tool
+```
+
+Expect `streaming_rx: ["rx_1","rx_2","rx_3","rx_4"]` and `last_seen_s_ago` < 3 for each.
+
+## Reflash triggers
+
+| Symptom | Action |
+|---------|--------|
+| Mac IP changed | Re-run `flash-rx.sh` on **every** board (TX included as `tx`) |
+| RX DHCP IP changed | Update `sockets_component.h` `SR_RX_IPS[]`, reflash **TX** |
+| WiFi SSID/password changed | Edit `active_sta/sdkconfig.defaults`, `idf.py reconfigure`, reflash **all** |
+| One RX goes STALE while pingable | Reflash that RX — often USB serial backpressure (see `docs/reflash-and-operations.md`) |
+| `idf.py` import error | Deactivate Python `.venv` first; flash scripts unset `VIRTUAL_ENV` |
+
+Full runbook: `services/space-reader/docs/reflash-and-operations.md`.
