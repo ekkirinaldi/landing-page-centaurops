@@ -1,7 +1,13 @@
 import { useState } from 'react';
 import { BuildingCard } from './BuildingCard';
 import { Rail } from '@/components/ui/Rail';
+import { ChartCard } from '@/components/charts/ChartCard';
+import { TrendLine } from '@/components/charts/TrendLine';
+import { Donut } from '@/components/charts/Donut';
+import { ScatterPlot } from '@/components/charts/ScatterPlot';
+import { EnergyByBuilding } from '@/components/charts/EnergyByBuilding';
 import { usePortfolioData } from '@/hooks/usePortfolioData';
+import { mockTrend } from '@/design-system/data';
 import type { ProjectedBuilding } from '@/types/building';
 
 type FilterType = 'ALL' | 'OFFICE' | 'RETAIL' | 'HOTEL';
@@ -73,6 +79,43 @@ export default function Portfolio() {
             <option value="name">SORT: NAME</option>
           </select>
         </div>
+      </div>
+
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 12, marginBottom: 12 }}>
+        <ChartCard title="ENERGY BY BUILDING" code="LIVE kWh">
+          <EnergyByBuilding buildings={buildings} height={200} />
+        </ChartCard>
+        <ChartCard title="OCCUPANCY MIX" code="CURRENT">
+          <Donut
+            data={buildings.slice(0, 5).map((b, i) => ({
+              name: b.code,
+              value: 60 + ((i * 17) % 35),
+            }))}
+            centerLabel="AVG OCC"
+            centerValue="78%"
+            height={200}
+          />
+        </ChartCard>
+        <ChartCard title="ALERT TREND" code="7D">
+          <TrendLine
+            series={[{ name: 'Alerts', data: mockTrend(14, 4, 3, 221), color: '#FF8C00' }]}
+            labels={Array.from({ length: 14 }, (_, i) => `D-${13 - i}`)}
+            height={200}
+            showLegend={false}
+          />
+        </ChartCard>
+        <ChartCard title="AGE vs ENERGY" code="SCATTER">
+          <ScatterPlot
+            points={buildings.map((b, i) => ({
+              x: 2005 + ((i * 7) % 18),
+              y: 120 + ((i * 31) % 80),
+              label: b.code,
+            }))}
+            xLabel="Year Built"
+            yLabel="kWh/m²/yr"
+            height={200}
+          />
+        </ChartCard>
       </div>
 
       <Rail label={`${filtered.length} BUILDINGS`} />

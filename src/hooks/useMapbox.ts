@@ -39,6 +39,7 @@ export function useMapbox(containerRef: React.RefObject<HTMLDivElement | null>, 
       bearing,
       antialias: true,
       interactive,
+      attributionControl: false,
     });
 
     mapRef.current = map;

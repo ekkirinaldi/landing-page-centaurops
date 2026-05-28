@@ -4,6 +4,13 @@ import { Sev } from '@/components/ui/Sev';
 import { Badge } from '@/components/ui/Badge';
 import { WorkOrderDetail } from './WorkOrderDetail';
 import { usePortfolioData } from '@/hooks/usePortfolioData';
+import { ChartCard } from '@/components/charts/ChartCard';
+import { WorkOrderVelocity } from '@/components/charts/WorkOrderVelocity';
+import { Donut } from '@/components/charts/Donut';
+import { Histogram } from '@/components/charts/Histogram';
+import { RankedBar } from '@/components/charts/RankedBar';
+import { Sankey } from '@/components/charts/Sankey';
+import { mockSankey } from '@/design-system/data';
 import type { WorkOrder, WOPriority, WOStatus } from '@/types/workorder';
 import type { AlertSev } from '@/types/alert';
 
@@ -62,6 +69,54 @@ export default function WorkOrders() {
             <option value="SCHEDULED">SCHEDULED</option>
           </select>
         </div>
+      </div>
+
+      {/* Analytics grid */}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 12, marginBottom: 12 }}>
+        <ChartCard title="VELOCITY" code="CREATED VS CLOSED · 14D">
+          <WorkOrderVelocity height={180} />
+        </ChartCard>
+        <ChartCard title="PRIORITY MIX" code="OPEN WOS">
+          <Donut
+            data={[
+              { name: 'P1', value: workOrders.filter(w => w.pri === 'P1').length || 1 },
+              { name: 'P2', value: workOrders.filter(w => w.pri === 'P2').length || 1 },
+              { name: 'P3', value: workOrders.filter(w => w.pri === 'P3').length || 1 },
+            ]}
+            centerLabel="OPEN"
+            centerValue={String(workOrders.length)}
+            height={200}
+          />
+        </ChartCard>
+        <ChartCard title="AGING" code="HOURS OPEN">
+          <Histogram
+            bins={[
+              { label: '<1h', count: 3 },
+              { label: '1–4', count: 7 },
+              { label: '4–12', count: 9 },
+              { label: '12–24', count: 5 },
+              { label: '>24', count: 4 },
+            ]}
+            height={180}
+          />
+        </ChartCard>
+        <ChartCard title="VENDOR PERFORMANCE" code="ON-TIME %">
+          <RankedBar
+            items={[
+              { label: 'Otis Indonesia', value: 96, color: '#00FF88' },
+              { label: 'Trane Asia', value: 91, color: '#00FF88' },
+              { label: 'Siemens BT', value: 88, color: '#00D4FF' },
+              { label: 'Axis Indonesia', value: 84, color: '#00D4FF' },
+              { label: 'HID Mitra', value: 79, color: '#FF8C00' },
+              { label: 'PT Triguna', value: 64, color: '#FF4500' },
+            ]}
+            unit="%"
+            height={200}
+          />
+        </ChartCard>
+        <ChartCard title="STATUS FLOW" code="LIFECYCLE">
+          <Sankey {...mockSankey()} height={220} />
+        </ChartCard>
       </div>
 
       <Rail label={`${filtered.length} WORK ORDERS`} />

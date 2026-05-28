@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { usePortfolioData } from './usePortfolioData';
+import { usePlantationData } from './usePlantationData';
 
 export interface ClusterKPI {
   label: string;
@@ -26,6 +27,7 @@ const num = (n: number) => n.toLocaleString();
 
 export function useClusterRollup(clusterId: string): ClusterRollup {
   const { buildings, kpis, workOrders, agentFeed, alertTicker } = usePortfolioData();
+  const { plantations, kpis: agriKpis } = usePlantationData();
 
   return useMemo<ClusterRollup>(() => {
     switch (clusterId) {
@@ -152,6 +154,29 @@ export function useClusterRollup(clusterId: string): ClusterRollup {
           },
         };
       }
+      case 'agribisnis': {
+        const palmSites = plantations.filter(p => p.commodity === 'PALM').length;
+        const sugarSites = plantations.filter(p => p.commodity === 'SUGAR').length;
+        const teaSites = plantations.filter(p => p.commodity === 'TEA').length;
+        const livestockSites = plantations.filter(p => p.commodity === 'LIVESTOCK').length;
+        const alertsHigh = agriKpis.totalAlerts > 5;
+        return {
+          headline: 'Artha Graha agriculture — palm, sugar, tea, livestock',
+          kpis: [
+            { label: 'Total Area',   value: num(Math.round(agriKpis.totalHa / 1000)), unit: 'kHa', delta: `${agriKpis.sites} sites`, deltaKind: 'neutral' },
+            { label: 'Mills Active', value: String(agriKpis.mills),                                delta: 'Processing units',         deltaKind: 'good' },
+            { label: 'CPO Output',   value: num(agriKpis.cpoTpd),                    unit: 't/day', delta: 'Palm oil refineries',      deltaKind: 'neutral' },
+            { label: 'Avg ESG',      value: String(agriKpis.avgEsg),                               delta: agriKpis.avgEsg >= 75 ? 'Above target' : 'Below target', deltaKind: agriKpis.avgEsg >= 75 ? 'good' : 'bad' },
+          ],
+          topics: {
+            atlas:          { slug: 'atlas',          primary: `${agriKpis.sites} markers`,        secondary: 'Indonesia-wide map',   status: 'info' },
+            plantations:    { slug: 'plantations',    primary: `${palmSites + sugarSites + teaSites + livestockSites} estates`, secondary: 'Card grid + filters', status: 'ok' },
+            mills:          { slug: 'mills',          primary: `${agriKpis.mills} mills`,          secondary: 'CPO · sugar · tea',    status: 'ok' },
+            yield:          { slug: 'yield',          primary: `${num(agriKpis.totalThroughput)} tph`, secondary: 'Live throughput',  status: alertsHigh ? 'warn' : 'ok' },
+            sustainability: { slug: 'sustainability', primary: `ESG ${agriKpis.avgEsg}`,           secondary: 'ISPO · RSPO · NDPE',   status: agriKpis.avgEsg >= 75 ? 'ok' : 'warn' },
+          },
+        };
+      }
       case 'admin': {
         return {
           headline: 'Users, integrations, system health',
@@ -171,5 +196,5 @@ export function useClusterRollup(clusterId: string): ClusterRollup {
       default:
         return { headline: '', kpis: [], topics: {} };
     }
-  }, [clusterId, buildings, kpis, workOrders, agentFeed, alertTicker]);
+  }, [clusterId, buildings, kpis, workOrders, agentFeed, alertTicker, plantations, agriKpis]);
 }

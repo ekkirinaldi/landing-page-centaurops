@@ -1,4 +1,4 @@
-import type { Building, BuildingCoords, MapAreaPoi, ProjectedBuilding } from '../types/building';
+import type { Building, BuildingCoords, BuildingFootprint, MapAreaPoi, ProjectedBuilding } from '../types/building';
 import type { WorkOrder } from '../types/workorder';
 import type { AlertTicker, AgentFeedItem } from '../types/alert';
 
@@ -57,38 +57,122 @@ export const ALL_BUILDINGS: Building[] = [
   },
 ];
 
+/** All portfolio buildings linked to Spatial Twin map markers. */
+export const SPATIAL_TWIN_BUILDING_IDS = ALL_BUILDINGS.map(b => b.id);
+
+/** @deprecated Use SPATIAL_TWIN_BUILDING_IDS */
+export const PACIFIC_PLACE_ASSET_IDS = ['pp', 'ppo'] as const;
+
+/** WGS84 centroids sourced from OpenStreetMap / verified POIs (SCBD cluster ~106.806–106.811). */
 export const BUILDING_COORDS: Record<string, BuildingCoords> = {
-  agb: { lng: 106.8227, lat: -6.2244 },
-  eqt: { lng: 106.8219, lat: -6.2248 },
-  pp:  { lng: 106.8214, lat: -6.2254 },
-  ppo: { lng: 106.8217, lat: -6.2248 },
-  rcj: { lng: 106.8208, lat: -6.2259 },
-  trt: { lng: 106.8231, lat: -6.2236 },
-  eng: { lng: 106.8225, lat: -6.2250 },
-  jwm: { lng: 106.8275, lat: -6.2198 },
+  agb: { lng: 106.8110714, lat: -6.2246294 },
+  eqt: { lng: 106.8084819, lat: -6.2263056 },
+  pp:  { lng: 106.8098547, lat: -6.2247655 },
+  ppo: { lng: 106.8098275, lat: -6.2237985 },
+  rcj: { lng: 106.8099079, lat: -6.2242537 },
+  trt: { lng: 106.8062975, lat: -6.2279293 },
+  eng: { lng: 106.8065681, lat: -6.2257124 },
+  jwm: { lng: 106.8271706, lat: -6.2270735 },
 };
+
+export function hasSpatialTwinMap(buildingId: string): boolean {
+  return buildingId in BUILDING_COORDS;
+}
+
+/** Ground footprints for map click targeting and active-state glow. */
+export const BUILDING_FOOTPRINTS: Record<string, BuildingFootprint> = {
+  pp:  { widthM: 140, depthM: 110, heightM: 28 },
+  ppo: { widthM: 75,  depthM: 75,  heightM: 160 },
+  rcj: { widthM: 55,  depthM: 55,  heightM: 100 },
+  agb: { widthM: 65,  depthM: 45,  heightM: 140 },
+  eqt: { widthM: 58,  depthM: 58,  heightM: 200 },
+  trt: { widthM: 62,  depthM: 62,  heightM: 230 },
+  eng: { widthM: 52,  depthM: 52,  heightM: 170 },
+  jwm: { widthM: 72,  depthM: 72,  heightM: 130 },
+};
+
+function metersToDelta(lat: number, widthM: number, depthM: number) {
+  const cosLat = Math.cos((lat * Math.PI) / 180);
+  return {
+    dLng: widthM / 2 / (111_000 * cosLat),
+    dLat: depthM / 2 / 111_000,
+  };
+}
+
+export function buildingFootprintPolygon(buildingId: string): [number, number][] | null {
+  const coords = BUILDING_COORDS[buildingId];
+  const fp = BUILDING_FOOTPRINTS[buildingId];
+  if (!coords || !fp) return null;
+  const { dLng, dLat } = metersToDelta(coords.lat, fp.widthM, fp.depthM);
+  const { lng, lat } = coords;
+  return [
+    [lng - dLng, lat - dLat],
+    [lng + dLng, lat - dLat],
+    [lng + dLng, lat + dLat],
+    [lng - dLng, lat + dLat],
+    [lng - dLng, lat - dLat],
+  ];
+}
+
+export function pointInBuildingFootprint(buildingId: string, lng: number, lat: number): boolean {
+  const ring = buildingFootprintPolygon(buildingId);
+  if (!ring) return false;
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i];
+    const [xj, yj] = ring[j];
+    const intersect = yi > lat !== yj > lat
+      && lng < ((xj - xi) * (lat - yi)) / (yj - yi) + xi;
+    if (intersect) inside = !inside;
+  }
+  return inside;
+}
+
+export function resolveBuildingAtCoords(
+  lng: number,
+  lat: number,
+  buildings: ProjectedBuilding[],
+): ProjectedBuilding | undefined {
+  for (const id of Object.keys(BUILDING_FOOTPRINTS)) {
+    if (pointInBuildingFootprint(id, lng, lat)) {
+      return buildings.find(b => b.id === id);
+    }
+  }
+  const ranked = buildings
+    .map(b => {
+      const c = BUILDING_COORDS[b.id];
+      if (!c) return null;
+      const d = Math.hypot((c.lng - lng) * 111_000, (c.lat - lat) * 111_000);
+      return { b, d };
+    })
+    .filter((x): x is { b: ProjectedBuilding; d: number } => x !== null)
+    .sort((a, b) => a.d - b.d);
+  const nearest = ranked[0];
+  if (!nearest || nearest.d > 120) return undefined;
+  return nearest.b;
+}
 
 /** Default Spatial Twin viewport — centered on Pacific Place, SCBD. */
 export const MAP_DEFAULT_VIEW = {
-  center: [106.8212, -6.2253] as [number, number],
-  zoom: 16.25,
+  center: [106.8092, -6.2251] as [number, number],
+  zoom: 16.5,
   pitch: 55,
   bearing: -17,
 };
 
 /** Extra markers in and around the Pacific Place complex. */
 export const PACIFIC_PLACE_POIS: MapAreaPoi[] = [
-  { id: 'pcp', name: 'Pacific Century Place', lng: 106.8205, lat: -6.2251, color: '#9B8CFF' },
-  { id: 'pp-lobby', name: 'Pacific Place · Main Lobby', lng: 106.8213, lat: -6.2256, color: '#FFD166', buildingId: 'pp' },
-  { id: 'pp-retail-n', name: 'Pacific Place · Retail North', lng: 106.8219, lat: -6.2247, color: '#FFD166', buildingId: 'pp' },
-  { id: 'pp-retail-s', name: 'Pacific Place · Retail South', lng: 106.8209, lat: -6.2261, color: '#FFD166', buildingId: 'pp' },
-  { id: 'pp-plaza', name: 'Pacific Place · Garden Plaza', lng: 106.8211, lat: -6.2250, color: '#4ADE80' },
-  { id: 'pp-parking', name: 'Pacific Place · P1 Parking', lng: 106.8202, lat: -6.2257, color: '#7ABBD0' },
-  { id: 'ppo-lobby', name: 'Pacific Place Office · Lobby', lng: 106.8218, lat: -6.2245, color: '#FFD166', buildingId: 'ppo' },
-  { id: 'rcj-dropoff', name: 'Ritz-Carlton · Porte-cochère', lng: 106.8204, lat: -6.2262, color: '#E879F9', buildingId: 'rcj' },
-  { id: 'ashta-8', name: 'Ashta District 8', lng: 106.8200, lat: -6.2243, color: '#00D4FF' },
-  { id: 'scbd-link', name: 'SCBD Pedestrian Link', lng: 106.8222, lat: -6.2252, color: '#7ABBD0' },
-  { id: 'gandaria-8', name: 'Gandaria 8 Access', lng: 106.8225, lat: -6.2264, color: '#7ABBD0' },
+  { id: 'pcp', name: 'Pacific Century Place', lng: 106.8084670, lat: -6.2276839, color: '#9B8CFF' },
+  { id: 'pp-lobby', name: 'Pacific Place · Main Lobby', lng: 106.8099200, lat: -6.2249500, color: '#FFD166', buildingId: 'pp' },
+  { id: 'pp-retail-n', name: 'Pacific Place · Retail North', lng: 106.8099500, lat: -6.2243500, color: '#FFD166', buildingId: 'pp' },
+  { id: 'pp-retail-s', name: 'Pacific Place · Retail South', lng: 106.8097500, lat: -6.2251500, color: '#FFD166', buildingId: 'pp' },
+  { id: 'pp-plaza', name: 'Pacific Place · Garden Plaza', lng: 106.8095500, lat: -6.2245500, color: '#4ADE80' },
+  { id: 'pp-parking', name: 'Pacific Place · P1 Parking', lng: 106.8086500, lat: -6.2253500, color: '#7ABBD0' },
+  { id: 'ppo-lobby', name: 'Pacific Place Office · Lobby', lng: 106.8098300, lat: -6.2238000, color: '#FFD166', buildingId: 'ppo' },
+  { id: 'rcj-dropoff', name: 'Ritz-Carlton · Porte-cochère', lng: 106.8097500, lat: -6.2245000, color: '#E879F9', buildingId: 'rcj' },
+  { id: 'ashta-8', name: 'Ashta District 8', lng: 106.8073500, lat: -6.2241500, color: '#00D4FF' },
+  { id: 'scbd-link', name: 'SCBD Pedestrian Link', lng: 106.8093500, lat: -6.2248500, color: '#7ABBD0' },
+  { id: 'gandaria-8', name: 'Gandaria 8 Access', lng: 106.8091500, lat: -6.2260500, color: '#7ABBD0' },
 ];
 
 export function buildingMarkerColor(b: ProjectedBuilding): string {
@@ -238,6 +322,78 @@ export const WORK_ORDERS: WorkOrder[] = [
   { id: 'WO-2369', bld: 'TRT-28', subj: 'CCTV-118 offline — L52 lobby',      pri: 'P2', age: '11h', vendor: 'Axis Indonesia',  stat: 'IN_PROGRESS' },
   { id: 'WO-2365', bld: 'ENG-14', subj: 'BMS panel comms loss — Sub-2',      pri: 'P1', age: '14h', vendor: 'Siemens BT',      stat: 'OVERDUE'     },
 ];
+
+function seededRng(seed: number) {
+  let s = seed >>> 0;
+  return () => {
+    s = (s * 1664525 + 1013904223) >>> 0;
+    return s / 0xffffffff;
+  };
+}
+
+export function mockTrend(points: number, base: number, jitter: number, seed = 7): number[] {
+  const r = seededRng(seed);
+  const out: number[] = [];
+  let v = base;
+  for (let i = 0; i < points; i++) {
+    v = base + (v - base) * 0.6 + (r() - 0.5) * jitter * 2;
+    out.push(Math.max(0, Math.round(v * 100) / 100));
+  }
+  return out;
+}
+
+export function mockMultiSeries(seriesCount: number, points: number, base: number, jitter: number, seed = 11): number[][] {
+  return Array.from({ length: seriesCount }, (_, i) => mockTrend(points, base * (0.7 + i * 0.18), jitter, seed + i * 31));
+}
+
+export function mockHeatmap(rows: number, cols: number, seed = 13): number[][] {
+  const r = seededRng(seed);
+  return Array.from({ length: rows }, () =>
+    Array.from({ length: cols }, () => Math.round(r() * 100)),
+  );
+}
+
+export interface DonutSlice { name: string; value: number; }
+export function mockDonut(labels: string[], total: number, seed = 19): DonutSlice[] {
+  const r = seededRng(seed);
+  const weights = labels.map(() => 0.3 + r());
+  const sum = weights.reduce((a, b) => a + b, 0);
+  return labels.map((name, i) => ({ name, value: Math.round((weights[i] / sum) * total) }));
+}
+
+export interface CalendarPoint { date: string; value: number; }
+export function mockCalendar(daysBack: number, seed = 23): CalendarPoint[] {
+  const r = seededRng(seed);
+  const out: CalendarPoint[] = [];
+  const now = new Date();
+  for (let i = daysBack - 1; i >= 0; i--) {
+    const d = new Date(now);
+    d.setDate(d.getDate() - i);
+    out.push({ date: d.toISOString().slice(0, 10), value: Math.round(r() * 10) });
+  }
+  return out;
+}
+
+export interface SankeyNode { name: string; }
+export interface SankeyLink { source: string; target: string; value: number; }
+export function mockSankey(): { nodes: SankeyNode[]; links: SankeyLink[] } {
+  return {
+    nodes: [
+      { name: 'CREATED' }, { name: 'TRIAGED' }, { name: 'DISPATCHED' }, { name: 'IN_PROGRESS' },
+      { name: 'BLOCKED' }, { name: 'CLOSED' }, { name: 'OVERDUE' },
+    ],
+    links: [
+      { source: 'CREATED', target: 'TRIAGED', value: 42 },
+      { source: 'TRIAGED', target: 'DISPATCHED', value: 28 },
+      { source: 'TRIAGED', target: 'BLOCKED', value: 6 },
+      { source: 'DISPATCHED', target: 'IN_PROGRESS', value: 24 },
+      { source: 'IN_PROGRESS', target: 'CLOSED', value: 18 },
+      { source: 'IN_PROGRESS', target: 'OVERDUE', value: 6 },
+      { source: 'BLOCKED', target: 'IN_PROGRESS', value: 4 },
+      { source: 'OVERDUE', target: 'CLOSED', value: 5 },
+    ],
+  };
+}
 
 export const ALERT_TICKER: AlertTicker[] = [
   { sev: 'alert', code: 'SEC-018', bld: 'AGB-01', msg: 'Tailgating event Gate 3 — 2 unbadged ingress',  t: '14:12' },

@@ -72,3 +72,9 @@ html, body, #root {
   0%   { transform: translateX(0); }
   100% { transform: translateX(-50%); }
 }
+
+/* Hide default Mapbox chrome; attribution lives in our map legend overlays. */
+.centaurops-map .mapboxgl-ctrl-logo,
+.centaurops-map .mapboxgl-ctrl-attrib {
+  display: none !important;
+}

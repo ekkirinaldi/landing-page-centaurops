@@ -4,6 +4,7 @@ import { AppShell } from '@/components/layout/AppShell';
 import { ProtectedRoute } from '@/router/ProtectedRoute';
 import { CLUSTERS } from '@/config/nav';
 import BuildingDetail from '@/pages/Portfolio/BuildingDetail';
+import VideoAnalyticBuilding from '@/pages/Intelligence/VideoAnalyticBuilding';
 import LandingPage from '@/pages/Landing';
 import LoginPage from '@/pages/Login';
 
@@ -56,6 +57,9 @@ export function AppRoutes() {
                 })}
                 {cluster.id === 'portfolio' && (
                   <Route path="buildings/:id" element={<BuildingDetail />} />
+                )}
+                {cluster.id === 'intelligence' && (
+                  <Route path="video-analytic/:buildingId" element={<VideoAnalyticBuilding />} />
                 )}
               </Route>
             );

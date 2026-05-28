@@ -8,7 +8,11 @@ const LAYERS = [
   { id: 'wo',        label: 'ACTIVE WOs' },
 ];
 
-export function LayerToggle() {
+interface LayerToggleProps {
+  shiftLeft?: boolean;
+}
+
+export function LayerToggle({ shiftLeft = false }: LayerToggleProps) {
   const [active, setActive] = useState<Set<string>>(new Set(['alarms']));
 
   const toggle = (id: string) => {
@@ -21,7 +25,7 @@ export function LayerToggle() {
 
   return (
     <div style={{
-      position: 'absolute', top: 12, right: 12, zIndex: 5,
+      position: 'absolute', top: 12, right: shiftLeft ? 332 : 12, zIndex: 5,
       background: 'rgba(5,13,26,0.9)',
       backdropFilter: 'blur(8px)',
       border: '1px solid var(--co-border-default)',

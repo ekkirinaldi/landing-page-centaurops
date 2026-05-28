@@ -1,8 +1,10 @@
 import { useNavigate } from 'react-router-dom';
 import type { ProjectedBuilding } from '@/types/building';
+import { hasSpatialTwinMap } from '@/design-system/data';
 import { Badge } from '@/components/ui/Badge';
 import { Dot } from '@/components/ui/Dot';
 import { Bar } from '@/components/ui/Bar';
+import { MapPin } from 'lucide-react';
 
 interface BuildingCardProps {
   building: ProjectedBuilding;
@@ -14,6 +16,7 @@ export function BuildingCard({ building }: BuildingCardProps) {
   const navigate = useNavigate();
   const { live } = building;
   const statusKind = live.alerts > 2 ? 'alert' : live.alerts > 0 ? 'warn' : 'ok';
+  const hasSpatialTwin = hasSpatialTwinMap(building.id);
 
   return (
     <div
@@ -73,6 +76,38 @@ export function BuildingCard({ building }: BuildingCardProps) {
       </div>
 
       <Bar value={live.occ} label="OCCUPANCY LOAD" showValue height={3} />
+
+      {hasSpatialTwin && (
+        <button
+          type="button"
+          id={`building-map-${building.id}`}
+          name={`building-map-${building.id}`}
+          onClick={(e) => {
+            e.stopPropagation();
+            navigate(`/overview/spatial-twin?building=${building.id}`);
+          }}
+          style={{
+            marginTop: 10,
+            width: '100%',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: 6,
+            background: 'rgba(0,212,255,0.08)',
+            border: '1px solid var(--co-border-subtle)',
+            borderRadius: 'var(--radius-sm)',
+            color: 'var(--co-cyan-400)',
+            fontFamily: 'var(--font-mono)',
+            fontSize: 9,
+            letterSpacing: 'var(--tracking-wide)',
+            padding: '5px 8px',
+            cursor: 'pointer',
+          }}
+        >
+          <MapPin size={10} />
+          OPEN IN SPATIAL TWIN
+        </button>
+      )}
     </div>
   );
 }

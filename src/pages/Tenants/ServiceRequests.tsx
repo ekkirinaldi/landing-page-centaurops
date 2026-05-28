@@ -1,4 +1,11 @@
 import { TopicScaffold } from '@/components/layout/TopicScaffold';
+import { ChartCard } from '@/components/charts/ChartCard';
+import { TrendLine } from '@/components/charts/TrendLine';
+import { Histogram } from '@/components/charts/Histogram';
+import { GaugeChart } from '@/components/charts/GaugeChart';
+import { Donut } from '@/components/charts/Donut';
+import { Heatmap } from '@/components/charts/Heatmap';
+import { mockTrend, mockHeatmap } from '@/design-system/data';
 
 export default function TenantsServiceRequests() {
   return (
@@ -19,6 +26,56 @@ export default function TenantsServiceRequests() {
         { label: 'IT / CONNECTIVITY',   pct: 14, color: 'amber' },
         { label: 'OTHERS',              pct: 12, color: 'amber' },
       ]}
+      charts={(
+        <>
+          <ChartCard title="TICKET VOLUME" code="14D">
+            <TrendLine
+              series={[{ name: 'Tickets', data: mockTrend(14, 18, 5, 83), color: '#00D4FF' }]}
+              labels={Array.from({ length: 14 }, (_, i) => `D-${13 - i}`)}
+              height={200}
+              showLegend={false}
+            />
+          </ChartCard>
+          <ChartCard title="RESPONSE TIME" code="MIN · DIST">
+            <Histogram
+              bins={[
+                { label: '<15m', count: 8 },
+                { label: '15–30', count: 14 },
+                { label: '30–60', count: 11 },
+                { label: '1–2h', count: 6 },
+                { label: '>2h', count: 3 },
+              ]}
+              height={200}
+            />
+          </ChartCard>
+          <ChartCard title="CSAT" code="POST-RESOLUTION">
+            <GaugeChart value={92} max={100} label="CSAT × 20" unit="%" height={200} />
+          </ChartCard>
+          <ChartCard title="CATEGORY MIX" code="OPEN TICKETS">
+            <Donut
+              data={[
+                { name: 'HVAC', value: 34 },
+                { name: 'ACCESS', value: 22 },
+                { name: 'CLEAN', value: 18 },
+                { name: 'IT', value: 14 },
+                { name: 'OTHER', value: 12 },
+              ]}
+              centerLabel="OPEN"
+              centerValue="23"
+              height={200}
+            />
+          </ChartCard>
+          <ChartCard title="SLA HEATMAP" code="HOUR × DAY">
+            <Heatmap
+              matrix={mockHeatmap(7, 24, 89)}
+              xLabels={Array.from({ length: 24 }, (_, h) => `${h}h`)}
+              yLabels={['MON','TUE','WED','THU','FRI','SAT','SUN']}
+              height={220}
+              valueLabel="breach risk"
+            />
+          </ChartCard>
+        </>
+      )}
     />
   );
 }

@@ -1,12 +1,24 @@
 import { Live } from '@/components/ui/Live';
 import { Sev } from '@/components/ui/Sev';
-import { AGENT_FEED } from '@/design-system/data';
+import { AnimatedStatValue } from '@/components/ui/AnimatedStatValue';
+import { AnimatedNumbersInText } from '@/components/ui/AnimatedNumbersInText';
+import { usePortfolioData } from '@/hooks/usePortfolioData';
+import { useAgentSidebarData } from '@/hooks/useAgentSidebarData';
 import { useApp } from '@/context/AppContext';
 
 export function AgentSidebar() {
   const { agentSidebarOpen } = useApp();
+  const { agentFeed } = usePortfolioData();
+  const { stats, feed } = useAgentSidebarData(agentFeed);
 
   if (!agentSidebarOpen) return null;
+
+  const statCells = [
+    { label: 'DEPLOYED', value: String(stats.deployed) },
+    { label: 'ACTIONS / HR', value: String(stats.actionsPerHr) },
+    { label: 'RESOLUTIONS', value: `${stats.resolutions}%` },
+    { label: 'AVG LATENCY', value: `${stats.latency.toFixed(1)}s` },
+  ];
 
   return (
     <div style={{
@@ -40,19 +52,21 @@ export function AgentSidebar() {
         display: 'grid', gridTemplateColumns: '1fr 1fr',
         gap: 1, borderBottom: '1px solid var(--co-border-subtle)',
       }}>
-        {[
-          { label: 'DEPLOYED', value: '7' },
-          { label: 'ACTIONS / HR', value: '142' },
-          { label: 'RESOLUTIONS', value: '94%' },
-          { label: 'AVG LATENCY', value: '1.8s' },
-        ].map(({ label, value }) => (
+        {statCells.map(({ label, value }) => (
           <div key={label} style={{ padding: '8px 12px', background: 'var(--co-bg-panel)' }}>
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', color: 'var(--co-text-muted)', letterSpacing: 'var(--tracking-wider)', textTransform: 'uppercase' }}>
               {label}
             </div>
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-xl)', fontWeight: 600, color: 'var(--co-cyan-400)', lineHeight: 1.2 }}>
-              {value}
-            </div>
+            <AnimatedStatValue
+              value={value}
+              style={{
+                fontFamily: 'var(--font-display)',
+                fontSize: 'var(--text-xl)',
+                fontWeight: 600,
+                color: 'var(--co-cyan-400)',
+                lineHeight: 1.2,
+              }}
+            />
           </div>
         ))}
       </div>
@@ -64,8 +78,8 @@ export function AgentSidebar() {
             ACTIVITY FEED
           </span>
         </div>
-        {AGENT_FEED.map((item, i) => (
-          <div key={i} style={{
+        {feed.map((item, i) => (
+          <div key={`${item.agent}-${item.t}-${i}`} style={{
             padding: '6px 12px',
             borderLeft: `2px solid ${item.sev === 'alert' ? 'var(--co-red)' : item.sev === 'warn' || item.sev === 'wait' ? 'var(--co-amber)' : 'var(--co-green)'}`,
             marginLeft: 8,
@@ -81,10 +95,10 @@ export function AgentSidebar() {
               {item.agent}
             </div>
             <div style={{ fontFamily: 'var(--font-body)', fontSize: 'var(--text-xs)', color: 'var(--co-text-secondary)', lineHeight: 1.4 }}>
-              {item.action}
+              <AnimatedNumbersInText text={item.action} />
             </div>
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--co-text-muted)', marginTop: 2 }}>
-              → {item.impact}
+              → <AnimatedNumbersInText text={item.impact} />
             </div>
           </div>
         ))}
@@ -101,6 +115,8 @@ export function AgentSidebar() {
         }}>
           <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', color: 'var(--co-text-muted)' }}>›</span>
           <input
+            id="agent-sidebar-copilot-input"
+            name="agent-sidebar-copilot"
             type="text"
             placeholder="Ask the platform…"
             style={{

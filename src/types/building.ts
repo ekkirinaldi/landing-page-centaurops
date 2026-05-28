@@ -50,6 +50,16 @@ export interface BuildingCoords {
   lat: number;
 }
 
+/** Approximate ground footprint for map hit-testing and active glow. */
+export interface BuildingFootprint {
+  /** Width in meters (east-west). */
+  widthM: number;
+  /** Depth in meters (north-south). */
+  depthM: number;
+  /** Extrusion height in meters for active-state overlay. */
+  heightM: number;
+}
+
 /** Supplementary map marker around Pacific Place (not a full portfolio building). */
 export interface MapAreaPoi {
   id: string;
