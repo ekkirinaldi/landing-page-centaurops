@@ -31,7 +31,7 @@ export function LandingHero({ onExplore }: Props) {
       }} />
       <div style={{ position: 'relative', zIndex: 2, textAlign: 'center', maxWidth: 820, padding: '0 32px' }}>
         <div style={{ fontFamily: landing.fontMono, fontSize: 11, letterSpacing: '0.3em', color: landing.cyan, textTransform: 'uppercase', marginBottom: 20 }}>
-          // CentaurOps · Smart Building Management
+          // CentaurOps · Physical Perception Layer
         </div>
         <h1 style={{
           fontFamily: landing.fontDisplay,
@@ -39,13 +39,13 @@ export function LandingHero({ onExplore }: Props) {
           color: landing.text, letterSpacing: '0.05em',
           textTransform: 'uppercase', lineHeight: 1.05, margin: '0 0 24px',
         }}>
-          Command Your<br />Buildings
+          Perceive The<br />Physical World
         </h1>
         <p style={{
           fontFamily: landing.fontBody, fontSize: 18, color: landing.muted, lineHeight: 1.6,
           maxWidth: 580, margin: '0 auto 40px',
         }}>
-          Unify IoT telemetry, AI agents, and a 3D spatial twin in one smart building management system — a single operations surface for your entire portfolio.
+          CentaurOps fuses CCTV vision, Wi-Fi CSI presence sensing, IoT telemetry, and geospatial signals into one perception layer — then orchestrates AI agents to turn what your sites sense into operational action.
         </p>
         <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap' }}>
           <Link
@@ -83,7 +83,7 @@ export function LandingHero({ onExplore }: Props) {
               textTransform: 'uppercase', cursor: 'pointer',
             }}
           >
-            Explore capabilities
+            See what we sense
           </button>
         </div>
       </div>

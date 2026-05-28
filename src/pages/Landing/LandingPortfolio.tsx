@@ -112,7 +112,7 @@ export function LandingPortfolio() {
             marginRight: 'auto',
           }}
         >
-          Watch how our AI platform transforms operations — then explore command centers deployed across Indonesia.
+          Watch the perception layer in production — then explore command centers deployed across Indonesia.
         </p>
 
         <div style={{ maxWidth: 900, margin: '0 auto 64px' }}>

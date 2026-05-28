@@ -22,7 +22,7 @@ export function LandingHeader({ onNav }: Props) {
         fontFamily: landing.fontMono, fontSize: 9, letterSpacing: '0.12em',
       }}>
         <span style={{ color: landing.dim }}>System Status: <span style={{ color: landing.cyan }}>Operational</span></span>
-        <span style={{ color: landing.dim }}>// CentaurOps Intel Active</span>
+        <span style={{ color: landing.dim }}>// Physical Perception Layer · Online</span>
       </div>
       <nav style={{
         background: 'rgba(5,13,26,0.92)',
@@ -44,7 +44,7 @@ export function LandingHeader({ onNav }: Props) {
           </div>
           <div>
             <div style={{ fontFamily: landing.fontMono, fontSize: 13, letterSpacing: '0.2em', color: landing.text, textTransform: 'uppercase', fontWeight: 700 }}>CentaurOps</div>
-            <div style={{ fontSize: 8, color: landing.cyan, letterSpacing: '0.2em' }}>Smart Building Management</div>
+            <div style={{ fontSize: 8, color: landing.cyan, letterSpacing: '0.2em' }}>Physical Perception Layer</div>
           </div>
         </Link>
         <div style={{ display: 'flex', gap: 28, alignItems: 'center' }}>

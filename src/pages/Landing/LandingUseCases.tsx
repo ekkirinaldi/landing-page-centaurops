@@ -85,6 +85,33 @@ const CASES: UseCaseSector[] = [
       },
     ],
   },
+  {
+    sector: 'Agribisnis',
+    items: [
+      {
+        title: 'Plantation & Estate Monitoring',
+        subtitle: 'Geospatial Perception For Field Operations',
+        desc: 'Fuse satellite imagery, drone overflights, and ground IoT to track crop health, water stress, and yield zones across estates. CentaurOps surfaces the anomalies worth a field visit so agronomists stop driving blind.',
+        bullets: [
+          'NDVI and canopy-stress detection per block',
+          'Irrigation and rainfall correlation alerts',
+          'Yield-zone mapping and harvest scheduling',
+          'Encroachment and land-use change monitoring',
+        ],
+      },
+      {
+        title: 'Cold Chain & Post-Harvest Integrity',
+        subtitle: 'Sensor Fusion From Storage To Shipment',
+        desc: 'Continuous temperature, humidity, and presence sensing across warehouses, packhouses, and refrigerated transit. The perception layer flags excursions and predicts spoilage risk before it hits the invoice.',
+        bullets: [
+          'Real-time temperature and humidity excursion alerts',
+          'CCTV-verified loading and dispatch events',
+          'Spoilage-risk scoring per shipment',
+          'Compliance logs for buyers and auditors',
+        ],
+      },
+    ],
+  },
 ];
 
 export function LandingUseCases() {
@@ -126,9 +153,9 @@ export function LandingUseCases() {
             lineHeight: 1.15,
           }}
         >
-          Transforms Operations
+          Perception In
           <br />
-          Across Industries
+          Production
         </h2>
         <p
           style={{
@@ -140,7 +167,7 @@ export function LandingUseCases() {
             lineHeight: 1.5,
           }}
         >
-          Discover how CentaurOps transforms operations across different industries
+          The same perception layer — cameras, Wi-Fi CSI, IoT, geospatial — adapts to wildly different operating environments. Here is what it looks like in the field.
         </p>
 
         {CASES.map((sector, si) => (
