@@ -1,3 +1,4 @@
+import { X } from 'lucide-react';
 import { Live } from '@/components/ui/Live';
 import { Sev } from '@/components/ui/Sev';
 import { AnimatedStatValue } from '@/components/ui/AnimatedStatValue';
@@ -7,7 +8,7 @@ import { useAgentSidebarData } from '@/hooks/useAgentSidebarData';
 import { useApp } from '@/context/AppContext';
 
 export function AgentSidebar() {
-  const { agentSidebarOpen } = useApp();
+  const { agentSidebarOpen, setAgentSidebarOpen } = useApp();
   const { agentFeed } = usePortfolioData();
   const { stats, feed } = useAgentSidebarData(agentFeed);
 
@@ -22,11 +23,16 @@ export function AgentSidebar() {
 
   return (
     <div style={{
+      position: 'absolute',
+      top: 0,
+      right: 0,
+      bottom: 0,
       width: 280,
-      flexShrink: 0,
-      height: '100%',
-      background: 'var(--co-bg-void)',
-      borderLeft: '1px solid var(--co-border-subtle)',
+      zIndex: 20,
+      background: 'rgba(5,13,26,0.97)',
+      backdropFilter: 'blur(12px)',
+      borderLeft: '1px solid var(--co-border-active)',
+      boxShadow: '-4px 0 24px rgba(0,0,0,0.45)',
       display: 'flex',
       flexDirection: 'column',
       overflow: 'hidden',
@@ -36,6 +42,7 @@ export function AgentSidebar() {
         padding: '8px 12px',
         borderBottom: '1px solid var(--co-border-subtle)',
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+        gap: 8,
       }}>
         <span style={{
           fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)',
@@ -44,7 +51,29 @@ export function AgentSidebar() {
         }}>
           AI AGENTS
         </span>
-        <Live label="ACTIVE" />
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+          <Live label="ACTIVE" />
+          <button
+            type="button"
+            onClick={() => setAgentSidebarOpen(false)}
+            aria-label="Close AI agents panel"
+            style={{
+              background: 'transparent',
+              border: '1px solid var(--co-border-subtle)',
+              borderRadius: 'var(--radius-sm)',
+              color: 'var(--co-text-muted)',
+              width: 22,
+              height: 22,
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: 0,
+            }}
+          >
+            <X size={12} />
+          </button>
+        </div>
       </div>
 
       {/* Stats */}

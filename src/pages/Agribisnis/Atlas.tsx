@@ -220,7 +220,7 @@ export default function AgribisnisAtlas() {
       // Fit to Indonesia bounds once tiles are ready.
       map.once('idle', () => {
         map.fitBounds(agribisnisFitBounds(), {
-          padding: { top: 80, right: 360, bottom: 80, left: 80 },
+          padding: { top: 80, right: 80, bottom: 80, left: 80 },
           duration: 1200,
           maxZoom: 6,
         });
