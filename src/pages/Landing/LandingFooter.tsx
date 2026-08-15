@@ -30,7 +30,10 @@ export function LandingFooter() {
           Platform sign in →
         </Link>
         <div style={{ fontFamily: landing.fontMono, fontSize: 9, color: landing.dim, letterSpacing: '0.1em' }}>
-          © {new Date().getFullYear()} CentaurOps
+          © {new Date().getFullYear()} CentaurOps ·{' '}
+          <a href="https://vektor.international" target="_blank" rel="noopener" style={{ color: landing.dim, textDecoration: 'none' }}>
+            A Vektor company
+          </a>
         </div>
       </div>
     </footer>
