@@ -1,5 +1,6 @@
-import { useState } from 'react';
-import { landing } from './landingStyles';
+import { useEffect, useRef, useState } from 'react';
+import { ScreenFrame } from './ScreenFrame';
+import s from './landing.module.css';
 
 const DEMO_VIDEO_ID = 'cTlKi55IYOE';
 
@@ -60,244 +61,142 @@ const PROJECTS: PortfolioProject[] = [
 
 export function LandingPortfolio() {
   const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null);
+  const [edge, setEdge] = useState<'start' | 'middle' | 'end'>('start');
+  const rail = useRef<HTMLDivElement>(null);
+
+  // Close the lightbox on Escape.
+  useEffect(() => {
+    if (!lightbox) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setLightbox(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [lightbox]);
+
+  const onRailScroll = () => {
+    const node = rail.current;
+    if (!node) return;
+    const max = node.scrollWidth - node.clientWidth;
+    setEdge(node.scrollLeft <= 4 ? 'start' : node.scrollLeft >= max - 4 ? 'end' : 'middle');
+  };
+
+  const slide = (direction: 1 | -1) => {
+    const node = rail.current;
+    if (!node) return;
+    const card = node.querySelector<HTMLElement>('article');
+    const step = card ? card.offsetWidth + 20 : node.clientWidth * 0.8;
+    node.scrollBy({ left: direction * step, behavior: 'smooth' });
+  };
 
   return (
-    <section
-      id="portfolio"
-      style={{
-        background: landing.bg,
-        padding: '100px 32px',
-        borderTop: '1px solid rgba(0,212,255,0.08)',
-      }}
-    >
-      <div style={{ maxWidth: 1100, margin: '0 auto' }}>
-        <div
-          style={{
-            fontFamily: landing.fontMono,
-            fontSize: 10,
-            letterSpacing: '0.28em',
-            color: landing.cyan,
-            textTransform: 'uppercase',
-            marginBottom: 12,
-            textAlign: 'center',
-          }}
-        >
-          // Portfolio
-        </div>
-        <h2
-          style={{
-            fontFamily: landing.fontDisplay,
-            fontSize: 'clamp(24px, 3.5vw, 42px)',
-            fontWeight: 800,
-            color: landing.text,
-            textTransform: 'uppercase',
-            letterSpacing: '0.06em',
-            textAlign: 'center',
-            marginBottom: 12,
-            lineHeight: 1.15,
-          }}
-        >
-          See CentaurOps in Action
-        </h2>
-        <p
-          style={{
-            fontFamily: landing.fontBody,
-            fontSize: 16,
-            color: landing.muted,
-            textAlign: 'center',
-            marginBottom: 56,
-            lineHeight: 1.5,
-            maxWidth: 640,
-            marginLeft: 'auto',
-            marginRight: 'auto',
-          }}
-        >
-          Watch the perception layer in production — then explore command centers deployed across Indonesia.
-        </p>
+    <>
+    <section id="portfolio" className={s.deploy} data-parallax>
+      <div
+        className={s.deployBg}
+        style={{ backgroundImage: 'url(/portfolio/cc-semarang-1.png)' }}
+        aria-hidden
+      />
+      <div className={s.deployShade} aria-hidden />
 
-        <div style={{ maxWidth: 900, margin: '0 auto 64px' }}>
-          <p
-            style={{
-              fontFamily: landing.fontMono,
-              fontSize: 10,
-              letterSpacing: '0.2em',
-              color: landing.cyan,
-              textTransform: 'uppercase',
-              textAlign: 'center',
-              marginBottom: 12,
-            }}
-          >
-            // Demo Video
+      <div className={s.wrap}>
+        <div className={`${s.head} ${s.headCenter}`} data-reveal>
+          <div className={s.kicker}>Deployments</div>
+          <h2 className={s.h2}>
+            See CentaurOps <em>in action.</em>
+          </h2>
+          <p className={s.lede}>
+            Watch the perception layer in production — then explore command centers deployed across
+            Indonesia.
           </p>
-          <div
-            style={{
-              position: 'relative',
-              width: '100%',
-              aspectRatio: '16 / 9',
-              border: '1px solid rgba(0,212,255,0.25)',
-              borderRadius: 2,
-              overflow: 'hidden',
-              background: landing.panel,
-              boxShadow: '0 0 40px rgba(0,212,255,0.08)',
-            }}
-          >
-            <iframe
-              src={`https://www.youtube.com/embed/${DEMO_VIDEO_ID}`}
-              title="CentaurOps platform demo"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
-              style={{
-                position: 'absolute',
-                inset: 0,
-                width: '100%',
-                height: '100%',
-                border: 'none',
-              }}
-            />
-          </div>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 48 }}>
-          {PROJECTS.map(project => (
-            <article key={project.id}>
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'baseline',
-                  gap: 12,
-                  marginBottom: 16,
-                  flexWrap: 'wrap',
-                }}
-              >
-                <span
-                  style={{
-                    fontFamily: landing.fontMono,
-                    fontSize: 10,
-                    color: landing.cyan,
-                    letterSpacing: '0.2em',
-                    textTransform: 'uppercase',
-                    border: '1px solid rgba(0,212,255,0.35)',
-                    borderRadius: 2,
-                    padding: '3px 8px',
-                  }}
-                >
-                  {project.city}
-                </span>
-                <h3
-                  style={{
-                    fontFamily: landing.fontBody,
-                    fontSize: 18,
-                    fontWeight: 700,
-                    color: landing.text,
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.04em',
-                    margin: 0,
-                  }}
-                >
-                  {project.title}
-                </h3>
-              </div>
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-                  gap: 12,
-                }}
-              >
-                {project.images.map(img => (
-                  <button
-                    key={img.src}
-                    type="button"
-                    onClick={() => setLightbox(img)}
-                    style={{
-                      padding: 0,
-                      border: '1px solid rgba(0,212,255,0.15)',
-                      borderRadius: 2,
-                      overflow: 'hidden',
-                      background: landing.panel,
-                      cursor: 'pointer',
-                      transition: 'border-color 200ms, box-shadow 200ms',
-                    }}
-                    onMouseEnter={e => {
-                      e.currentTarget.style.borderColor = 'rgba(0,212,255,0.45)';
-                      e.currentTarget.style.boxShadow = '0 0 24px rgba(0,212,255,0.12)';
-                    }}
-                    onMouseLeave={e => {
-                      e.currentTarget.style.borderColor = 'rgba(0,212,255,0.15)';
-                      e.currentTarget.style.boxShadow = 'none';
-                    }}
-                  >
-                    <img
-                      src={img.src}
-                      alt={img.alt}
-                      loading="lazy"
-                      style={{
-                        width: '100%',
-                        height: 220,
-                        objectFit: 'cover',
-                        display: 'block',
-                      }}
-                    />
-                  </button>
-                ))}
-              </div>
-            </article>
-          ))}
+        <div className={s.video} data-reveal="zoom">
+          <ScreenFrame url="CentaurOps — AI agent for command center · demo">
+            <div className={s.videoBody}>
+              <iframe
+                src={`https://www.youtube.com/embed/${DEMO_VIDEO_ID}`}
+                title="CentaurOps platform demo"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+            </div>
+          </ScreenFrame>
+        </div>
+
+        <div className={s.railHead} data-reveal>
+          <div className={s.railTitle}>
+            {String(PROJECTS.length).padStart(2, '0')} command centers · Indonesia
+          </div>
+          <div className={s.arrows}>
+            <button
+              type="button"
+              className={s.arrowBtn}
+              aria-label="Previous deployment"
+              disabled={edge === 'start'}
+              onClick={() => slide(-1)}
+            >
+              ←
+            </button>
+            <button
+              type="button"
+              className={s.arrowBtn}
+              aria-label="Next deployment"
+              disabled={edge === 'end'}
+              onClick={() => slide(1)}
+            >
+              →
+            </button>
+          </div>
         </div>
       </div>
 
+      <div className={s.rail} ref={rail} onScroll={onRailScroll} data-reveal>
+        {PROJECTS.map((project, i) => (
+          <article key={project.id} className={s.site}>
+            <div className={s.siteImgs}>
+              {project.images.map(img => (
+                <button
+                  key={img.src}
+                  type="button"
+                  className={s.shot}
+                  aria-label={`Enlarge photo: ${img.alt}`}
+                  onClick={() => setLightbox(img)}
+                >
+                  <img src={img.src} alt={img.alt} loading="lazy" />
+                </button>
+              ))}
+            </div>
+            <div className={s.siteMeta}>
+              <span className={s.siteCity}>{project.city}</span>
+              <h3>{project.title}</h3>
+              <span className={s.siteIdx}>
+                {String(i + 1).padStart(2, '0')} / {String(PROJECTS.length).padStart(2, '0')}
+              </span>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+      {/* Outside the section: it isolates its own stacking context, which would
+          put the fixed header on top of the photo. */}
       {lightbox && (
         <div
+          className={s.lightbox}
           role="dialog"
           aria-modal="true"
           aria-label={lightbox.alt}
           onClick={() => setLightbox(null)}
-          style={{
-            position: 'fixed',
-            inset: 0,
-            zIndex: 200,
-            background: 'rgba(2,8,16,0.92)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: 24,
-          }}
         >
-          <button
-            type="button"
-            onClick={() => setLightbox(null)}
-            style={{
-              position: 'absolute',
-              top: 24,
-              right: 24,
-              background: 'rgba(0,212,255,0.1)',
-              border: '1px solid rgba(0,212,255,0.4)',
-              borderRadius: 2,
-              color: landing.cyan,
-              fontFamily: landing.fontMono,
-              fontSize: 12,
-              padding: '8px 14px',
-              cursor: 'pointer',
-              letterSpacing: '0.1em',
-            }}
-          >
-            CLOSE
+          <button type="button" className={s.lightboxClose} aria-label="Close photo">
+            ×
           </button>
-          <img
-            src={lightbox.src}
-            alt={lightbox.alt}
-            onClick={e => e.stopPropagation()}
-            style={{
-              maxWidth: '100%',
-              maxHeight: '90vh',
-              objectFit: 'contain',
-              border: '1px solid rgba(0,212,255,0.25)',
-              borderRadius: 2,
-            }}
-          />
+          <img src={lightbox.src} alt={lightbox.alt} />
         </div>
       )}
-    </section>
+    </>
   );
 }

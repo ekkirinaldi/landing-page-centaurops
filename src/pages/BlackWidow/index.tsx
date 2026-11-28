@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { usePageMeta } from '@/hooks/usePageMeta';
 import { usePublicPageScroll } from '@/hooks/usePublicPageScroll';
 import DemoDialog from './DemoDialog';
 import Header from './Header';
@@ -9,47 +10,16 @@ const TITLE = 'Centaurops BlackWidow | AI-Powered Red Teaming';
 const DESCRIPTION =
   'Centaurops BlackWidow — AI-powered red teaming for enterprise infrastructure, applications and AI systems.';
 
-/**
- * The app is a single-page bundle with one index.html, so the document title,
- * description and theme colour for this route are set on mount and put back
- * when the visitor leaves for the landing page or the platform.
- */
-function usePageMeta() {
+/** Start at the top (the landing page's scroll offset carries over) and smooth-scroll anchors. */
+function usePageScroll() {
   useEffect(() => {
-    const prevTitle = document.title;
-    document.title = TITLE;
-
-    const setMeta = (name: string, content: string) => {
-      let el = document.head.querySelector<HTMLMetaElement>(`meta[name="${name}"]`);
-      const created = !el;
-      if (!el) {
-        el = document.createElement('meta');
-        el.name = name;
-        document.head.appendChild(el);
-      }
-      const prev = el.content;
-      el.content = content;
-      return () => {
-        if (created) el!.remove();
-        else el!.content = prev;
-      };
-    };
-    const restoreDescription = setMeta('description', DESCRIPTION);
-    const restoreTheme = setMeta('theme-color', '#090b10');
-
     const html = document.documentElement;
     const prevScroll = html.style.scrollBehavior;
-    // Arriving from the landing page keeps its scroll offset; start at the top
-    // (before smooth scrolling is switched on, so it does not animate).
     if (!window.location.hash) window.scrollTo(0, 0);
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       html.style.scrollBehavior = 'smooth';
     }
-
     return () => {
-      document.title = prevTitle;
-      restoreDescription();
-      restoreTheme();
       html.style.scrollBehavior = prevScroll;
     };
   }, []);
@@ -149,7 +119,8 @@ function AttackGraph() {
 
 export default function BlackWidowPage() {
   usePublicPageScroll();
-  usePageMeta();
+  usePageMeta({ title: TITLE, description: DESCRIPTION, themeColor: '#090b10' });
+  usePageScroll();
 
   return (
     <div className={s.root}>

@@ -1,92 +1,148 @@
+import type { CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
-import { useState } from 'react';
-import { landing } from './landingStyles';
+import { ScreenFrame } from './ScreenFrame';
+import { useCountUp, useInView } from './motion';
+import s from './landing.module.css';
 
 interface Props {
   onExplore: () => void;
 }
 
-export function LandingHero({ onExplore }: Props) {
-  const [hovered, setHovered] = useState<string | null>(null);
+const TITLE: { word: string; accent?: boolean }[] = [
+  { word: 'Perceive' },
+  { word: 'the' },
+  { word: 'physical', accent: true },
+  { word: 'world.', accent: true },
+];
 
+const SIGNALS = [
+  'CCTV vision',
+  'Wi-Fi CSI sensing',
+  'IoT telemetry',
+  'Geospatial signals',
+  '3D spatial twin',
+  'AI agent orchestration',
+  'Predictive maintenance',
+  'Energy optimization',
+  'ESG & compliance',
+];
+
+/** Figures taken from what this page itself lists: deployments, signals, modules, sectors. */
+const STATS = [
+  { value: 5, label: 'Command centers deployed in Indonesia' },
+  { value: 4, label: 'Signal sources fused into one layer' },
+  { value: 9, label: 'Platform capabilities' },
+  { value: 4, label: 'Industries served' },
+];
+
+function Stat({ value, label, index }: { value: number; label: string; index: number }) {
+  const [ref, inView] = useInView<HTMLDivElement>();
+  const shown = useCountUp(value, inView);
   return (
-    <section id="hero" style={{
-      position: 'relative', minHeight: '100vh',
-      display: 'flex', alignItems: 'center', justifyContent: 'center',
-      overflow: 'hidden', background: landing.bg,
-    }}>
-      <video
-        style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.45, pointerEvents: 'none' }}
-        autoPlay muted loop playsInline
-        src="https://centaurops.s3.ap-southeast-2.amazonaws.com/background-new.mov"
-      />
-      <div style={{
-        position: 'absolute', inset: 0,
-        background: 'linear-gradient(to bottom, rgba(5,13,26,0.3) 0%, rgba(5,13,26,0.5) 60%, #050D1A 100%)',
-      }} />
-      <div style={{
-        position: 'absolute', inset: 0,
-        backgroundImage: 'linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px)',
-        backgroundSize: '60px 60px',
-      }} />
-      <div style={{ position: 'relative', zIndex: 2, textAlign: 'center', maxWidth: 820, padding: '0 32px' }}>
-        <div style={{ fontFamily: landing.fontMono, fontSize: 11, letterSpacing: '0.3em', color: landing.cyan, textTransform: 'uppercase', marginBottom: 20 }}>
-          // CentaurOps · Physical Perception Layer
+    <div ref={ref} className={s.stat} data-reveal style={{ '--d': index } as CSSProperties}>
+      <div className={s.statNum}>{String(shown).padStart(2, '0')}</div>
+      <div className={s.statLabel}>{label}</div>
+    </div>
+  );
+}
+
+export function LandingHero({ onExplore }: Props) {
+  return (
+    <>
+      <section id="hero" className={s.hero} data-parallax>
+        <div className={s.heroMedia} aria-hidden>
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            src="https://centaurops.s3.ap-southeast-2.amazonaws.com/background-new.mov"
+          />
         </div>
-        <h1 style={{
-          fontFamily: landing.fontDisplay,
-          fontSize: 'clamp(36px, 6vw, 72px)', fontWeight: 900,
-          color: landing.text, letterSpacing: '0.05em',
-          textTransform: 'uppercase', lineHeight: 1.05, margin: '0 0 24px',
-        }}>
-          Perceive The<br />Physical World
-        </h1>
-        <p style={{
-          fontFamily: landing.fontBody, fontSize: 18, color: landing.muted, lineHeight: 1.6,
-          maxWidth: 580, margin: '0 auto 40px',
-        }}>
-          CentaurOps fuses CCTV vision, Wi-Fi CSI presence sensing, IoT telemetry, and geospatial signals into one perception layer — then orchestrates AI agents to turn what your sites sense into operational action.
-        </p>
-        <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap' }}>
-          <Link
-            to="/login"
-            onMouseEnter={() => setHovered('primary')}
-            onMouseLeave={() => setHovered(null)}
-            style={{
-              padding: '13px 32px',
-              background: hovered === 'primary' ? '#33D8FF' : landing.cyan,
-              color: '#020810',
-              border: `1px solid ${landing.cyan}`,
-              borderRadius: 2,
-              fontFamily: landing.fontBody,
-              fontSize: 14, fontWeight: 700, letterSpacing: '0.14em',
-              textTransform: 'uppercase',
-              textDecoration: 'none',
-              boxShadow: hovered === 'primary' ? '0 0 28px rgba(0,212,255,0.6)' : '0 0 20px rgba(0,212,255,0.4)',
-            }}
-          >
-            Launch platform
-          </Link>
-          <button
-            type="button"
-            onClick={onExplore}
-            onMouseEnter={() => setHovered('outline')}
-            onMouseLeave={() => setHovered(null)}
-            style={{
-              padding: '13px 32px',
-              background: hovered === 'outline' ? 'rgba(0,212,255,0.08)' : 'transparent',
-              color: landing.cyan,
-              border: `1px solid ${hovered === 'outline' ? 'rgba(0,212,255,0.8)' : 'rgba(0,212,255,0.5)'}`,
-              borderRadius: 2,
-              fontFamily: landing.fontBody,
-              fontSize: 14, fontWeight: 700, letterSpacing: '0.14em',
-              textTransform: 'uppercase', cursor: 'pointer',
-            }}
-          >
-            See what we sense
-          </button>
+        <div className={s.heroShade} aria-hidden />
+        <div className={s.heroGrid} aria-hidden />
+
+        <div className={s.heroInner}>
+          <div className={s.eyebrow}>
+            <span className={s.liveDot} />
+            Physical perception layer
+          </div>
+          <h1 className={s.heroTitle}>
+            {TITLE.map((part, i) => (
+              <span
+                key={part.word}
+                className={part.accent ? s.accent : undefined}
+                style={{ '--i': i } as CSSProperties}
+              >
+                {part.word}
+                {i < TITLE.length - 1 ? ' ' : ''}
+              </span>
+            ))}
+          </h1>
+          <p className={s.heroLead}>
+            CentaurOps fuses CCTV vision, Wi-Fi CSI presence sensing, IoT telemetry, and geospatial
+            signals into one perception layer — then orchestrates AI agents to turn what your sites
+            sense into operational action.
+          </p>
+          <div className={s.heroActions}>
+            <Link to="/login" className={`${s.btn} ${s.btnPrimary}`}>
+              Launch platform <span className={s.arrow}>→</span>
+            </Link>
+            <button type="button" className={s.btn} onClick={onExplore}>
+              See what we sense
+            </button>
+          </div>
+        </div>
+
+        <div className={s.heroStage} data-parallax>
+          <span className={`${s.chip} ${s.chip1}`}>
+            <i />
+            CCTV vision
+          </span>
+          <span className={`${s.chip} ${s.chip2}`}>
+            <i />
+            Wi-Fi CSI presence
+          </span>
+          <span className={`${s.chip} ${s.chip3}`}>
+            <i />
+            IoT telemetry
+          </span>
+          <span className={`${s.chip} ${s.chip4}`}>
+            <i />
+            Geospatial signals
+          </span>
+          <div className={s.heroConsole}>
+            <ScreenFrame url="centaurops.com/overview/command-center" scan>
+              <div className={s.frameBody}>
+                <img
+                  src="/landing/screen-command-center.webp"
+                  alt="CentaurOps command center: portfolio KPIs, a live 3D map, AI briefing and anomaly feed"
+                  width={1464}
+                  height={812}
+                />
+              </div>
+            </ScreenFrame>
+          </div>
+        </div>
+      </section>
+
+      <div className={s.marquee} aria-hidden>
+        <div className={s.marqueeTrack}>
+          {[...SIGNALS, ...SIGNALS].map((signal, i) => (
+            <span key={i}>{signal}</span>
+          ))}
         </div>
       </div>
-    </section>
+
+      <section className={s.section} style={{ paddingBottom: 0 }}>
+        <div className={s.wrap}>
+          <div className={s.stats}>
+            {STATS.map((stat, i) => (
+              <Stat key={stat.label} value={stat.value} label={stat.label} index={i} />
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

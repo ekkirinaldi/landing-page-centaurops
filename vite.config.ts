@@ -5,6 +5,15 @@ import path from 'path'
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  build: {
+    rollupOptions: {
+      input: {
+        main: path.resolve(__dirname, 'index.html'),
+        // Same app, BlackWidow <head> for link previews; nginx serves it at /blackwidow.
+        blackwidow: path.resolve(__dirname, 'blackwidow.html'),
+      },
+    },
+  },
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),

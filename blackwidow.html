@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- Entry served for /blackwidow (docker/nginx.conf). Same app as index.html;
+     only the head differs, so link previews show the BlackWidow card. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Centaurops BlackWidow | AI-Powered Red Teaming</title>
+    <meta name="description" content="Centaurops BlackWidow — AI-powered red teaming for enterprise infrastructure, applications and AI systems." />
+    <meta name="theme-color" content="#090b10" />
+    <link rel="canonical" href="https://centaurops.com/blackwidow" />
+    <!-- Link previews. Crawlers do not run the app, so these must be in the
+         HTML that is served for this URL (see docker/nginx.conf). -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CentaurOps" />
+    <meta property="og:url" content="https://centaurops.com/blackwidow" />
+    <meta property="og:title" content="Centaurops BlackWidow | AI-Powered Red Teaming" />
+    <meta property="og:description" content="Centaurops BlackWidow — AI-powered red teaming for enterprise infrastructure, applications and AI systems." />
+    <meta property="og:image" content="https://centaurops.com/og/blackwidow.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Centaurops BlackWidow — Find what attackers would find first." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Centaurops BlackWidow | AI-Powered Red Teaming" />
+    <meta name="twitter:description" content="Centaurops BlackWidow — AI-powered red teaming for enterprise infrastructure, applications and AI systems." />
+    <meta name="twitter:image" content="https://centaurops.com/og/blackwidow.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Saira:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@400;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
