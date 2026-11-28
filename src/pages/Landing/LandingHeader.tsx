@@ -63,6 +63,16 @@ export function LandingHeader({ onNav }: Props) {
             </button>
           ))}
           <Link
+            to="/blackwidow"
+            style={{
+              fontFamily: landing.fontMono, fontSize: 11, letterSpacing: '0.14em',
+              color: landing.muted, textTransform: 'uppercase', textDecoration: 'none',
+              paddingBottom: 2,
+            }}
+          >
+            BlackWidow
+          </Link>
+          <Link
             to="/login"
             style={{
               padding: '7px 16px',

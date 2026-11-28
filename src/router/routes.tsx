@@ -1,4 +1,4 @@
-import { Suspense } from 'react';
+import { Suspense, lazy } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { AppShell } from '@/components/layout/AppShell';
 import { ProtectedRoute } from '@/router/ProtectedRoute';
@@ -7,6 +7,9 @@ import BuildingDetail from '@/pages/Portfolio/BuildingDetail';
 import VideoAnalyticBuilding from '@/pages/Intelligence/VideoAnalyticBuilding';
 import LandingPage from '@/pages/Landing';
 import LoginPage from '@/pages/Login';
+
+// Public product page; lazy so it stays out of the platform bundle.
+const BlackWidowPage = lazy(() => import('@/pages/BlackWidow'));
 
 function PageFallback() {
   return (
@@ -27,6 +30,14 @@ export function AppRoutes() {
     <Routes>
       <Route path="/" element={<LandingPage />} />
       <Route path="/login" element={<LoginPage />} />
+      <Route
+        path="/blackwidow"
+        element={
+          <Suspense fallback={<PageFallback />}>
+            <BlackWidowPage />
+          </Suspense>
+        }
+      />
       <Route element={<ProtectedRoute />}>
         <Route element={<AppShell />}>
           {CLUSTERS.map(cluster => {

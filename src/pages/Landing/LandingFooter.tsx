@@ -26,6 +26,9 @@ export function LandingFooter() {
             CentaurOps
           </span>
         </div>
+        <Link to="/blackwidow" style={{ fontFamily: landing.fontMono, fontSize: 10, color: landing.cyan, textDecoration: 'none', letterSpacing: '0.1em' }}>
+          BlackWidow · AI red teaming →
+        </Link>
         <Link to="/login" style={{ fontFamily: landing.fontMono, fontSize: 10, color: landing.cyan, textDecoration: 'none', letterSpacing: '0.1em' }}>
           Platform sign in →
         </Link>
