@@ -108,29 +108,6 @@ export function useInView<T extends HTMLElement>(once = true, threshold = 0.25) 
   return [ref, inView] as const;
 }
 
-/** Counts from 0 to `target` once `run` turns true. */
-export function useCountUp(target: number, run: boolean, duration = 1400) {
-  const [value, setValue] = useState(0);
-
-  useEffect(() => {
-    if (!run) return;
-    // Reduced motion: land on the final figure in the first frame.
-    const total = prefersReducedMotion() ? 0 : duration;
-    let frame = 0;
-    const start = performance.now();
-    const tick = (now: number) => {
-      const t = total > 0 ? Math.min(1, (now - start) / total) : 1;
-      // easeOutCubic
-      setValue(Math.round(target * (1 - Math.pow(1 - t, 3))));
-      if (t < 1) frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [target, run, duration]);
-
-  return value;
-}
-
 /**
  * Pointer tilt: sets `--tx` / `--ty` (−1…1) on the element while a mouse moves
  * over it. Touch and reduced-motion users get nothing.

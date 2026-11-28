@@ -1,7 +1,6 @@
 import type { CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { ScreenFrame } from './ScreenFrame';
-import { useCountUp, useInView } from './motion';
 import s from './landing.module.css';
 
 interface Props {
@@ -26,25 +25,6 @@ const SIGNALS = [
   'Energy optimization',
   'ESG & compliance',
 ];
-
-/** Figures taken from what this page itself lists: deployments, signals, modules, sectors. */
-const STATS = [
-  { value: 5, label: 'Command centers deployed in Indonesia' },
-  { value: 4, label: 'Signal sources fused into one layer' },
-  { value: 9, label: 'Platform capabilities' },
-  { value: 4, label: 'Industries served' },
-];
-
-function Stat({ value, label, index }: { value: number; label: string; index: number }) {
-  const [ref, inView] = useInView<HTMLDivElement>();
-  const shown = useCountUp(value, inView);
-  return (
-    <div ref={ref} className={s.stat} data-reveal style={{ '--d': index } as CSSProperties}>
-      <div className={s.statNum}>{String(shown).padStart(2, '0')}</div>
-      <div className={s.statLabel}>{label}</div>
-    </div>
-  );
-}
 
 export function LandingHero({ onExplore }: Props) {
   return (
@@ -133,16 +113,6 @@ export function LandingHero({ onExplore }: Props) {
           ))}
         </div>
       </div>
-
-      <section className={s.section} style={{ paddingBottom: 0 }}>
-        <div className={s.wrap}>
-          <div className={s.stats}>
-            {STATS.map((stat, i) => (
-              <Stat key={stat.label} value={stat.value} label={stat.label} index={i} />
-            ))}
-          </div>
-        </div>
-      </section>
     </>
   );
 }
